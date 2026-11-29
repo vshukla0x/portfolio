@@ -301,16 +301,12 @@ html.reveal-ready .reveal-block.is-shown {
   gap: 16px;
 }
 
-.wordmark {
+.home-link {
   justify-self: start;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-family: var(--font-display);
-  font-size: clamp(1.85rem, 2.7vw, 2.75rem);
-  font-weight: 400;
-  line-height: 0.86;
-  letter-spacing: -0.02em;
+  font-size: 0.875rem;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--text-primary);
@@ -341,7 +337,7 @@ html.reveal-ready .reveal-block.is-shown {
 
 
 @media (hover: hover) and (pointer: fine) {
-  .wordmark:hover {
+  .home-link:hover {
     opacity: 0.85;
   }
   .header-nav a:hover {
@@ -2015,8 +2011,7 @@ html.no-js .exhibition-slide {
 .closing-line:nth-child(2) { color: var(--quote-cloud); font-style: italic; }
 .closing-line span { display: block; }
 .closing-info { padding: clamp(40px, 6vw, 88px) 0 clamp(30px, 4vw, 60px); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: clamp(35px, 7vw, 110px); }
-.closing-name { margin: 0; font-family: var(--font-display); font-size: clamp(4rem, 8vw, 8rem); line-height: 1.05; font-weight: 400; }
-.closing-description { max-width: 32ch; margin: 20px 0 0; color: #c5beb5; font-size: 1rem; }
+.closing-description { max-width: 32ch; margin: 0; color: #c5beb5; font-size: 1rem; }
 .closing-group h3 { margin: 0 0 18px; font: 500 .875rem var(--font-sans); color: #b5aaa4; }
 .closing-group a { display: block; width: fit-content; padding: 6px 0; font-size: 1rem; text-decoration: none; }
 .closing-group a:hover { color: var(--accent); }
@@ -2138,7 +2133,7 @@ html.no-js .exhibition-slide {
   <!-- Minimal Exhibition Navigation & Top Center Scrubber -->
   <header class="site-header" id="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#top" aria-label="Vivek Shukla — Home">VIVEK</a>
+      <a class="home-link" href="#top">Home</a>
 
       <div class="scrubber-host">
         <div
@@ -2490,7 +2485,7 @@ html.no-js .exhibition-slide {
                 </div>
                 <div class="sheet-main">
                   <p class="sheet-kicker">Education &amp; background</p>
-                  <p class="sheet-title">Vivek Shukla — /in/vivek-cyber53</p>
+                  <p class="sheet-title">/in/vivek-cyber53</p>
                   <p class="sheet-sub">BCA, Machine Learning and Data Science · Deen Dayal Upadhyaya Gorakhpur University (2025–2028).</p>
                 </div>
                 <div class="sheet-footer">
@@ -2534,13 +2529,13 @@ html.no-js .exhibition-slide {
     </div>
 
     <div class="footer-base">
-      <span>Vivek Shukla — 2026</span>
+      <span>2026</span>
       <span>Gorakhpur, India</span>
     </div>
     <section class="closing" aria-label="Closing">
       <p class="closing-quote"><span class="closing-line"><span>There’s no paradise</span></span><span class="closing-line"><span>for you to escape to.</span></span></p>
       <div class="closing-info">
-        <div class="closing-identity"><h2 class="closing-name">Vivek Shukla</h2><p class="closing-description">Student developer exploring Linux, networking, and security</p></div>
+        <div class="closing-identity"><p class="closing-description">Student developer exploring Linux, networking, and security</p></div>
         <nav class="closing-group" aria-label="Explore"><h3>Explore</h3><a href="#work">Projects</a><a href="#about">Education</a><a href="#skills">Skills</a></nav>
         <nav class="closing-group closing-contact" aria-label="Contact"><h3>Contact</h3><a href="https://www.linkedin.com/in/vivek-cyber53/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/vshukla0x" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:vivekshukla10700@gmail.com">Email</a></nav>
       </div>
@@ -3714,7 +3709,7 @@ html.no-js .exhibition-slide {
       mode: 'sheet',
       tag: 'Professional profile',
       kicker: 'Education',
-      title: 'Vivek Shukla — /in/vivek-cyber53',
+      title: '/in/vivek-cyber53',
       sub: 'BCA, Machine Learning and Data Science · DDU Gorakhpur University (2025–2028).',
       loc: 'Gorakhpur, India',
       cta: 'Open profile',
