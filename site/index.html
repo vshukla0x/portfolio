@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#0b1111">
 <meta name="description" content="Vivek Shukla — BCA student at DDU Gorakhpur University building practical software, systems, and web projects.">
 <title>Vivek Shukla — Software &amp; Systems Portfolio</title>
 <meta property="og:title" content="Vivek Shukla — Software &amp; Systems Portfolio">
@@ -14,7 +14,9 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23050505'/%3E%3Cpath d='M9 10l7 13 7-13' fill='none' stroke='%23D5D5D5' stroke-width='2.4' stroke-linecap='square'/%3E%3Ccircle cx='25' cy='23' r='2' fill='%23438BFF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 <script>
 (function(){
   var doc = document.documentElement;
@@ -32,9 +34,9 @@
 <style>
 :root {
   color-scheme: dark;
-  --bg-base: #050505;
+  --bg-base: #0b1111;
   --text-primary: #D5D5D5;
-  --accent: #438BFF;
+  --accent: #d66d73;
 
   --surface-1: color-mix(in srgb, var(--text-primary) 3.5%, var(--bg-base));
   --surface-2: color-mix(in srgb, var(--text-primary) 6%, var(--bg-base));
@@ -45,8 +47,10 @@
   --border-strong: color-mix(in srgb, var(--text-primary) 22%, transparent);
   --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--bg-base));
 
-  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Big Shoulders Display', 'Antonio', 'Oswald', Impact, sans-serif;
+  --font-sans: 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --quote-light: #e3e9e5;
+  --quote-cloud: #a5b7b1;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 
@@ -151,16 +155,6 @@ a, button {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* Fixed Background Flow Field Canvas */
-#flow-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
 }
 
 .page-shell {
@@ -292,13 +286,11 @@ html.reveal-ready .reveal-block.is-shown {
   top: 0;
   z-index: 40;
   background-color: transparent;
-  border-bottom: 1px solid transparent;
   transition: background-color 220ms ease, border-color 220ms ease;
 }
 
 .site-header.is-scrolled {
   background-color: var(--bg-base);
-  border-bottom-color: var(--border-subtle);
 }
 
 .header-inner {
@@ -316,7 +308,7 @@ html.reveal-ready .reveal-block.is-shown {
   min-height: 44px;
   font-family: var(--font-display);
   font-size: clamp(1.85rem, 2.7vw, 2.75rem);
-  font-weight: 800;
+  font-weight: 400;
   line-height: 0.86;
   letter-spacing: -0.02em;
   text-transform: uppercase;
@@ -347,24 +339,13 @@ html.reveal-ready .reveal-block.is-shown {
   transition: color 150ms ease;
 }
 
-.header-nav a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 6px;
-  height: 1.5px;
-  background-color: var(--text-primary);
-  transform-origin: left center;
-  transition: background-color 180ms ease, transform 240ms var(--ease-out);
-}
 
 @media (hover: hover) and (pointer: fine) {
   .wordmark:hover {
     opacity: 0.85;
   }
-  .header-nav a:hover::after {
-    background-color: var(--accent);
+  .header-nav a:hover {
+    color: var(--accent);
   }
 }
 
@@ -490,7 +471,7 @@ html.reveal-ready .reveal-block.is-shown {
   display: flex;
   align-items: baseline;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 400;
   font-size: clamp(3.35rem, calc(var(--slide-w) * 0.215), 13.75rem);
   line-height: 0.78;
   letter-spacing: -0.02em;
@@ -962,25 +943,10 @@ html.no-js .exhibition-slide {
   transition: color 160ms ease;
 }
 
-.corner-contact-link::before {
-  content: '↗';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  font-size: 0.6875rem;
-  color: var(--accent);
-  opacity: 0;
-  transform: translate3d(-4px, -46%, 0);
-  transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
-}
 
 @media (hover: hover) and (pointer: fine) {
   .corner-contact-link:hover {
     color: var(--text-primary);
-  }
-  .corner-contact-link:hover::before {
-    opacity: 1;
-    transform: translate3d(0, -50%, 0);
   }
 }
 
@@ -1017,7 +983,6 @@ html.no-js .exhibition-slide {
    EDITORIAL SECTIONS: ACHIEVEMENTS, ABOUT, CONTACT
 ============================================================ */
 .section-band {
-  border-top: 1px solid var(--border-subtle);
   padding-block: clamp(44px, 6vw, 76px);
 }
 
@@ -1031,8 +996,9 @@ html.no-js .exhibition-slide {
 
 .section-heading {
   margin: 0;
+  font-family: var(--font-display);
   font-size: clamp(1.25rem, 1.15rem + 0.35vw, 1.5rem);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.25;
   letter-spacing: -0.015em;
   color: var(--text-primary);
@@ -1050,7 +1016,6 @@ html.no-js .exhibition-slide {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--border-subtle);
 }
 
 .ledger-row {
@@ -1058,7 +1023,6 @@ html.no-js .exhibition-slide {
   grid-template-columns: minmax(140px, 0.9fr) minmax(0, 1.4fr) minmax(0, 1.1fr);
   gap: 12px 32px;
   padding-block: 22px;
-  border-bottom: 1px solid var(--border-subtle);
   align-items: start;
 }
 
@@ -1117,7 +1081,6 @@ html.no-js .exhibition-slide {
 .education-block {
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid var(--border-subtle);
 }
 
 .education-label {
@@ -1159,7 +1122,6 @@ html.no-js .exhibition-slide {
   margin: 28px 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--border-subtle);
 }
 
 .focus-item {
@@ -1167,7 +1129,6 @@ html.no-js .exhibition-slide {
   grid-template-columns: minmax(150px, 0.42fr) minmax(0, 1fr);
   gap: 8px 24px;
   padding-block: 14px;
-  border-bottom: 1px solid var(--border-subtle);
 }
 
 .focus-term {
@@ -1211,7 +1172,6 @@ html.no-js .exhibition-slide {
   justify-content: space-between;
   gap: 12px;
   padding: 9px 13px;
-  border-bottom: 1px solid var(--border-subtle);
   font-size: 0.6875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1319,7 +1279,6 @@ html.no-js .exhibition-slide {
   justify-content: space-between;
   gap: 10px;
   padding-top: 10px;
-  border-top: 1px solid var(--border-subtle);
   font-size: 0.6875rem;
   color: var(--text-muted);
 }
@@ -1327,7 +1286,6 @@ html.no-js .exhibition-slide {
 .contact-channels {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--border-subtle);
 }
 
 .contact-channel {
@@ -1337,26 +1295,10 @@ html.no-js .exhibition-slide {
   align-items: center;
   gap: 12px 18px;
   padding-block: 18px;
-  border-bottom: 1px solid var(--border-subtle);
   transition: border-color 180ms ease;
 }
 
-.contact-channel::before {
-  content: '';
-  position: absolute;
-  left: -12px;
-  top: 22%;
-  bottom: 22%;
-  width: 2px;
-  background-color: var(--accent);
-  transform: scaleY(0);
-  transform-origin: center;
-  transition: transform 220ms var(--ease-out);
-}
 
-.contact-channel.is-selected::before {
-  transform: scaleY(1);
-}
 
 .channel-index {
   font-size: 0.75rem;
@@ -1396,22 +1338,11 @@ html.no-js .exhibition-slide {
   transition: color 150ms ease;
 }
 
-.channel-arrow {
-  display: inline-block;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  transition: transform 200ms var(--ease-out), color 150ms ease;
-}
 
 @media (hover: hover) and (pointer: fine) {
   .email-link:hover,
   .channel-link:hover {
     color: var(--accent);
-  }
-  .contact-channel:hover .channel-arrow,
-  .contact-channel.is-selected .channel-arrow {
-    color: var(--accent);
-    transform: translate3d(3px, -3px, 0);
   }
 }
 
@@ -1489,7 +1420,6 @@ html.no-js .exhibition-slide {
   justify-content: space-between;
   gap: 8px;
   padding: 8px 11px;
-  border-bottom: 1px solid var(--border-subtle);
   font-size: 0.6875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1506,7 +1436,6 @@ html.no-js .exhibition-slide {
   aspect-ratio: 16 / 10;
   background-color: var(--bg-base);
   overflow: hidden;
-  border-bottom: 1px solid var(--border-subtle);
 }
 
 .contact-popover-media img {
@@ -1535,7 +1464,6 @@ html.no-js .exhibition-slide {
 .footer-base {
   margin-top: clamp(32px, 4vw, 48px);
   padding-top: 20px;
-  border-top: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1587,7 +1515,6 @@ html.no-js .exhibition-slide {
   justify-content: space-between;
   gap: 16px;
   padding: 12px 20px;
-  border-bottom: 1px solid var(--border-subtle);
   background-color: var(--surface-1);
   flex-shrink: 0;
 }
@@ -1645,8 +1572,9 @@ html.no-js .exhibition-slide {
 
 .dialog-title {
   margin: 0;
+  font-family: var(--font-display);
   font-size: clamp(1.3125rem, 1.15rem + 0.55vw, 1.75rem);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.015em;
   color: var(--text-primary);
@@ -1751,7 +1679,6 @@ html.no-js .exhibition-slide {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px 28px;
   padding-top: 16px;
-  border-top: 1px solid var(--border-subtle);
 }
 
 .detail-block {
@@ -1908,9 +1835,6 @@ html.no-js .exhibition-slide {
     padding-left: 0;
   }
 
-  .corner-contact-link::before {
-    display: none;
-  }
 
   .focus-item {
     grid-template-columns: 1fr;
@@ -1921,9 +1845,6 @@ html.no-js .exhibition-slide {
     max-width: none;
   }
 
-  .contact-channel::before {
-    left: 0;
-  }
 
   .dialog-body {
     padding: 18px;
@@ -1989,9 +1910,6 @@ html.no-js .exhibition-slide {
   .contact-preview-pane,
   .contact-popover,
   .contact-popover-media img,
-  .contact-channel::before,
-  .channel-arrow,
-  .corner-contact-link::before,
   .project-dialog[open],
   .explore-btn,
   .explore-word::after,
@@ -2010,13 +1928,181 @@ html.no-js .exhibition-slide {
     transform: none;
   }
 }
+
+
+/* Homepage introduction */
+.home-intro {
+  padding-block: clamp(64px, 9vw, 140px) clamp(48px, 7vw, 100px);
+}
+.home-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: end;
+  gap: clamp(28px, 5vw, 80px);
+}
+.home-intro-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 8rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+}
+.home-intro-title span { display: block; }
+.home-intro-copy { max-width: 46ch; font-size: clamp(1rem, 1.4vw, 1.25rem); }
+.home-intro-copy p { margin: 0 0 18px; color: var(--text-secondary); }
+.home-intro-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration-color: var(--accent);
+}
+.home-intro-link:hover { color: var(--accent); }
+@media (max-width: 700px) {
+  .home-intro-grid { grid-template-columns: 1fr; }
+}
+
+/* Vertical project list */
+.scrubber-host { display: none; }
+.exhibition[hidden] { display: none; }
+.project-list { padding-block: clamp(56px, 8vw, 110px) clamp(80px, 10vw, 150px); }
+.project-list-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .8fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.project-preview { position: sticky; top: calc(var(--header-h) + 24px); margin: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 220ms ease, visibility 0s linear 220ms; }
+.project-preview.is-visible { opacity: 1; visibility: visible; transition: opacity 220ms ease, visibility 0s; }
+.project-list-image { overflow: hidden; border: 1px solid transparent; background: transparent; box-shadow: none; aspect-ratio: 16/10; transition: background-color 220ms ease, border-color 220ms ease; }
+.project-preview.is-visible .project-list-image { border-color: var(--border-subtle); background: var(--surface-1); }
+.project-list-image img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.project-preview-caption { margin: 15px 0 0; color: var(--text-secondary); font-size: .875rem; }
+.project-list-buttons { display: flex; flex-direction: column; }
+.project-list-card { display: grid; grid-template-columns: 2.5rem 1fr; gap: 12px; padding: clamp(20px, 2.7vw, 38px) 4px; color: inherit; text-decoration: none; transition: border-color 180ms ease, color 180ms ease; }
+.project-list-card.is-previewed { color: var(--accent); }
+.project-list-index { color: var(--text-muted); font-size: .875rem; padding-top: .3em; }
+.project-list-card.is-previewed .project-list-index { color: var(--accent); }
+.project-list-title { display: block; font: 400 clamp(2.25rem, 4vw, 4rem)/1.1 var(--font-display); text-transform: uppercase; }
+.project-list-category { display: block; margin-top: 9px; color: var(--text-secondary); font-size: .9375rem; }
+@media (max-width: 700px) { .project-list-grid { grid-template-columns: 1fr; } .project-preview { position: static; } .project-list-card { padding-block: 20px; } }
+
+/* Cinematic closing */
+#contact { padding-bottom: 0; }
+.closing {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(60px, 8vw, 120px);
+  padding-top: clamp(150px, 18vw, 260px);
+  padding-bottom: clamp(240px, 27vw, 420px);
+  color: #f0ebe1;
+}
+.closing-quote, .closing-info { position: relative; z-index: 1; }
+.closing-quote { margin: 0 auto clamp(70px, 10vw, 140px); max-width: 1000px; text-align: center; font-family: var(--font-display); font-size: clamp(2rem, 4.8vw, 4.75rem); font-weight: 400; line-height: 1.12; letter-spacing: -.015em; color: var(--quote-light); }
+.closing-line { display: block; overflow: hidden; padding: .06em .12em; }
+.closing-line:nth-child(2) { color: var(--quote-cloud); font-style: italic; }
+.closing-line span { display: block; }
+.closing-info { padding: clamp(40px, 6vw, 88px) 0 clamp(30px, 4vw, 60px); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: clamp(35px, 7vw, 110px); }
+.closing-name { margin: 0; font-family: var(--font-display); font-size: clamp(4rem, 8vw, 8rem); line-height: 1.05; font-weight: 400; }
+.closing-description { max-width: 32ch; margin: 20px 0 0; color: #c5beb5; font-size: 1rem; }
+.closing-group h3 { margin: 0 0 18px; font: 500 .875rem var(--font-sans); color: #b5aaa4; }
+.closing-group a { display: block; width: fit-content; padding: 6px 0; font-size: 1rem; text-decoration: none; }
+.closing-group a:hover { color: var(--accent); }
+.closing-contact a { border: 1px solid rgba(240,235,225,.35); padding: 9px 16px; margin-bottom: 8px; min-width: 130px; }
+.closing-contact a:hover { border-color: var(--accent); }
+.closing-scene {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* Fade the video AND its shading, exposing the same clouds above. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.15) 8%, rgba(0,0,0,.65) 22%, #000 38%);
+  mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.15) 8%, rgba(0,0,0,.65) 22%, #000 38%);
+}
+.closing-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(11,17,17,.2), rgba(11,17,17,.72) 25%, rgba(11,17,17,.8) 62%, rgba(11,17,17,.24) 88%, rgba(11,17,17,.12));
+}
+.closing-scene video, .closing-scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 50%;
+}
+.closing-scene img { display: block; }
+/* The cropped cloud layer sits behind the whole page. */
+.cloud-background { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.cloud-background video, .cloud-background img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .3; mix-blend-mode: screen; }
+.cloud-background img { display: none; }
+.cloud-background::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,17,17,.45), rgba(11,17,17,.62)); }
+/* Blur only the scenery: foreground text and links stay above these layers. */
+.background-blur {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 65%;
+  pointer-events: none;
+}
+.background-blur span { position: absolute; inset: 0; }
+.background-blur span:nth-child(1) {
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+}
+.background-blur span:nth-child(2) {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(#000, transparent 65%);
+  mask-image: linear-gradient(#000, transparent 65%);
+}
+.background-blur span:nth-child(3) {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(#000, transparent 35%);
+  mask-image: linear-gradient(#000, transparent 35%);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Overscan keeps the edges covered while the scenery moves. */
+  .cloud-background video, .cloud-background img {
+    inset: -24px;
+    width: calc(100% + 48px);
+    height: calc(100% + 48px);
+    transform: translate3d(var(--scene-x, 0px), var(--scene-y, 0px), 0);
+  }
+  .closing-scene video, .closing-scene img {
+    inset: -10px;
+    width: calc(100% + 20px);
+    height: calc(100% + 20px);
+    transform: translate3d(var(--scene-x, 0px), var(--scene-y, 0px), 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .cloud-background video, .closing-scene video { display: none; } .cloud-background img, .closing-scene img { display: block; } .project-preview, .project-list-image { transition: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .closing.is-entering .closing-line span { animation: closing-rise .8s both cubic-bezier(.2,.7,.2,1); }
+  .closing.is-entering .closing-line:nth-child(2) span { animation-delay: .18s; }
+  .closing.is-entering .closing-info { animation: closing-appear .7s .55s both; }
+  @keyframes closing-rise { from { transform: translateY(105%); } to { transform: translateY(0); } }
+  @keyframes closing-appear { from { opacity: .35; } to { opacity: 1; } }
+}
+@media (max-width: 700px) {
+  .closing { padding-top: 160px; padding-bottom: 280px; }
+  .closing-info { grid-template-columns: 1fr 1fr; }
+  .closing-identity { grid-column: 1 / -1; }
+}
+
 </style>
 </head>
 <body>
+<div class="cloud-background" aria-hidden="true">
+  <img src="assets/cloud-poster.jpg" alt="" width="850" height="600">
+  <video id="cloud-video" autoplay muted loop playsinline preload="metadata" poster="assets/cloud-poster.jpg"><source src="assets/cloud-background.mp4" type="video/mp4"></video>
+  <div class="background-blur"><span></span><span></span><span></span></div>
+</div>
 <a class="skip-link" href="#work">Skip to projects</a>
-
-<!-- Fixed Subtle Topographic Flow-Field Canvas -->
-<canvas id="flow-canvas" aria-hidden="true"></canvas>
 
 <!-- Dennis Snellenberg-Inspired Entry Curtain -->
 <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
@@ -2059,17 +2145,38 @@ html.no-js .exhibition-slide {
       </div>
 
       <nav class="header-nav" aria-label="Primary">
-        <a href="#about">About</a>
+        <a href="#introduction">About</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <h1 class="visually-hidden">Vivek Shukla — BCA Student exploring software, systems and technology</h1>
+    <section class="home-intro wrap" id="introduction" aria-labelledby="introduction-heading">
+      <div class="home-intro-grid">
+        <h1 class="home-intro-title" id="introduction-heading"><span>Hi, I’m</span>Vivek Shukla.</h1>
+        <div class="home-intro-copy">
+          <p>I’m a BCA student at DDU Gorakhpur University, studying Machine Learning and Data Science.</p>
+          <p>I learn by building practical projects and figuring out how things work. Right now, I’m exploring Linux, networking, security, and web development.</p>
+          <a class="home-intro-link" href="#work">View my projects</a>
+        </div>
+      </div>
+    </section>
 
     <!-- Aristide Benoist Full-Viewport Horizontal Project Exhibition -->
-    <section class="exhibition" id="work" aria-label="Project exhibition">
+    <section class="project-list wrap" id="work" aria-labelledby="project-list-heading">
+      <h2 class="visually-hidden" id="project-list-heading">Projects</h2>
+      <div class="project-list-grid">
+        <figure class="project-preview"><div class="project-list-image"><img id="project-preview-image" alt="" width="1440" height="900" decoding="async"></div><figcaption class="project-preview-caption" id="project-preview-caption" aria-live="polite"></figcaption></figure>
+        <div class="project-list-buttons" aria-label="Choose a project">
+          <a class="project-list-card" data-vertical-project="0" href="https://github.com/vshukla0x/fit-forge-" aria-label="Explore First Set project"><span class="project-list-index">01</span><span><span class="project-list-title">First Set</span><span class="project-list-category">Fitness &amp; routine organizer</span></span></a>
+          <a class="project-list-card" data-vertical-project="1" href="https://github.com/ThunderKhan/oasis" aria-label="Explore O.A.S.I.S. project"><span class="project-list-index">02</span><span><span class="project-list-title">O.A.S.I.S.</span><span class="project-list-category">Oncology assessment &amp; screening support</span></span></a>
+          <a class="project-list-card" data-vertical-project="2" href="https://github.com/vshukla0x/better-tech-" aria-label="Explore Better Tech project"><span class="project-list-index">03</span><span><span class="project-list-title">Better Tech</span><span class="project-list-category">Operating system recommendation guide</span></span></a>
+          <a class="project-list-card" data-vertical-project="3" href="https://github.com/ThunderKhan/iet-grid" aria-label="Explore IET Grid project"><span class="project-list-index">04</span><span><span class="project-list-title">IET Grid</span><span class="project-list-category">Campus scheduling &amp; classroom management</span></span></a>
+        </div>
+      </div>
+    </section>
+    <section class="exhibition" hidden aria-label="Project exhibition">
       <div class="exhibition-stage-wrap">
         <div class="minimized-grid" id="minimized-grid" aria-label="Minimized project index">
           <button type="button" class="mini-card" data-expand-index="0" aria-label="Expand First Set exhibition preview">
@@ -2215,7 +2322,7 @@ html.no-js .exhibition-slide {
                   </svg>
                 </button>
               </div>
-              <a class="mini-link" id="active-live-link" href="https://first-set-tau.vercel.app" target="_blank" rel="noopener noreferrer">LIVE ↗</a>
+              <a class="mini-link" id="active-live-link" href="https://first-set-tau.vercel.app" target="_blank" rel="noopener noreferrer">LIVE</a>
               <button type="button" class="mini-action-btn" id="minimize-exhibition" aria-label="Minimize project exhibition">MINIMIZE ×</button>
             </div>
           </div>
@@ -2304,7 +2411,7 @@ html.no-js .exhibition-slide {
             I'm a BCA student specializing in Machine Learning and Data Science at DDU Gorakhpur University. I enjoy solving problems and understanding how technology works by building practical projects. My interests currently include software development, Linux, cybersecurity and emerging technologies. I'm still exploring which field I want to specialize in.
           </p>
 
-          <ul class="focus-list" aria-label="Technical areas and tools">
+          <ul class="focus-list" id="skills" aria-label="Technical areas and tools">
             <li class="focus-item">
               <span class="focus-term">Web &amp; applications</span>
               <span class="focus-desc">HTML, CSS, JavaScript, TypeScript, React, Next.js, Vite, Python, FastAPI</span>
@@ -2397,9 +2504,6 @@ html.no-js .exhibition-slide {
             <span class="channel-label">GitHub</span>
             <a class="channel-link" href="https://github.com/vshukla0x" target="_blank" rel="noopener noreferrer" data-channel-trigger="github">github.com/vshukla0x</a>
           </div>
-          <div class="channel-side">
-            <span class="channel-arrow" aria-hidden="true">↗</span>
-          </div>
         </div>
 
         <div class="contact-channel" data-channel="linkedin">
@@ -2407,9 +2511,6 @@ html.no-js .exhibition-slide {
           <div class="channel-info">
             <span class="channel-label">LinkedIn</span>
             <a class="channel-link" href="https://www.linkedin.com/in/vivek-cyber53/" target="_blank" rel="noopener noreferrer" data-channel-trigger="linkedin">linkedin.com/in/vivek-cyber53</a>
-          </div>
-          <div class="channel-side">
-            <span class="channel-arrow" aria-hidden="true">↗</span>
           </div>
         </div>
       </div>
@@ -2419,6 +2520,19 @@ html.no-js .exhibition-slide {
       <span>Vivek Shukla — 2026</span>
       <span>Gorakhpur, India</span>
     </div>
+    <section class="closing" aria-label="Closing">
+      <p class="closing-quote"><span class="closing-line"><span>There’s no paradise</span></span><span class="closing-line"><span>for you to escape to.</span></span></p>
+      <div class="closing-info">
+        <div class="closing-identity"><h2 class="closing-name">Vivek Shukla</h2><p class="closing-description">Student developer exploring Linux, networking, and security</p></div>
+        <nav class="closing-group" aria-label="Explore"><h3>Explore</h3><a href="#work">Projects</a><a href="#about">Education</a><a href="#skills">Skills</a></nav>
+        <nav class="closing-group closing-contact" aria-label="Contact"><h3>Contact</h3><a href="https://www.linkedin.com/in/vivek-cyber53/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/vshukla0x" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:vivekshukla10700@gmail.com">Email</a></nav>
+      </div>
+      <div class="closing-scene" aria-hidden="true">
+        <img src="assets/closing-poster.jpg" alt="" width="1280" height="720">
+        <video id="closing-video" autoplay muted loop playsinline preload="metadata" poster="assets/closing-poster.jpg"><source src="assets/closing-scene.mp4" type="video/mp4"></video>
+        <div class="background-blur"><span></span><span></span><span></span></div>
+      </div>
+    </section>
     <span class="visually-hidden" id="live-status" aria-live="polite"></span>
   </footer>
 </div>
@@ -2443,7 +2557,7 @@ html.no-js .exhibition-slide {
       </div>
       <div class="sheet-footer">
         <span id="popover-sheet-loc">Gorakhpur, India</span>
-        <span id="popover-sheet-cta">Open ↗</span>
+        <span id="popover-sheet-cta">Open</span>
       </div>
     </div>
   </div>
@@ -2487,7 +2601,6 @@ html.no-js .exhibition-slide {
   /* ============================================================
      CONFIGURATION
   ============================================================ */
-  const BACKGROUND_INTENSITY = 0.04; // Subtle neutral grey flow field (~4% opacity)
   const TICK_COUNT = 24;
   const PROJECTS = [
     {
@@ -3471,6 +3584,44 @@ html.no-js .exhibition-slide {
     });
   });
 
+  const projectPreview = document.querySelector('.project-preview');
+  const projectPreviewImage = document.getElementById('project-preview-image');
+  const projectPreviewCaption = document.getElementById('project-preview-caption');
+  const projectChoices = document.querySelectorAll('[data-vertical-project]');
+  const touchPreview = matchMedia('(hover: none), (pointer: coarse)');
+  let selectedProject = null;
+  function clearProjectPreview() {
+    selectedProject = null;
+    projectPreview.classList.remove('is-visible');
+    projectPreviewCaption.textContent = '';
+    projectChoices.forEach(choice => choice.classList.remove('is-previewed'));
+  }
+  function showProjectPreview(link) {
+    const project = PROJECTS[Number(link.dataset.verticalProject)];
+    selectedProject = link;
+    projectPreviewImage.src = project.views[0].src;
+    projectPreview.classList.add('is-visible');
+    projectPreviewCaption.textContent = project.title + ' · ' + project.category;
+    projectChoices.forEach(choice => choice.classList.toggle('is-previewed', choice === link));
+  }
+  projectChoices.forEach(link => {
+    link.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch' && !touchPreview.matches) showProjectPreview(link); });
+    link.addEventListener('pointerleave', () => { if (!touchPreview.matches && !link.matches(':focus-visible')) clearProjectPreview(); });
+    link.addEventListener('focus', () => { if (!touchPreview.matches || link.matches(':focus-visible')) showProjectPreview(link); });
+    link.addEventListener('blur', () => { if (!touchPreview.matches && !link.matches(':hover')) clearProjectPreview(); });
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (touchPreview.matches) {
+        event.preventDefault();
+        if (selectedProject === link) clearProjectPreview(); else showProjectPreview(link);
+        return;
+      }
+      if (typeof dialog.showModal !== 'function') return;
+      event.preventDefault();
+      openProjectDialog(Number(link.dataset.verticalProject), link);
+    });
+  });
+
   exploreActiveBtn.addEventListener('click', () => {
     openProjectDialog(gallery.activeIndex, exploreActiveBtn);
   });
@@ -3528,7 +3679,7 @@ html.no-js .exhibition-slide {
       title: 'vivekshukla10700@gmail.com',
       sub: 'Open for software internships, hackathons, and engineering collaborations.',
       loc: 'Gorakhpur, India · IST',
-      cta: 'Compose email ↗',
+      cta: 'Compose email',
       foot: 'Direct mailto link · Instant copy available in Contact'
     },
     github: {
@@ -3549,7 +3700,7 @@ html.no-js .exhibition-slide {
       title: 'Vivek Shukla — /in/vivek-cyber53',
       sub: 'BCA, Machine Learning and Data Science · DDU Gorakhpur University (2025–2028).',
       loc: 'Gorakhpur, India',
-      cta: 'Open profile ↗',
+      cta: 'Open profile',
       foot: 'Academic timeline & project updates'
     }
   };
@@ -3683,212 +3834,6 @@ html.no-js .exhibition-slide {
   initContactPreviews();
 
   /* ============================================================
-     6. SUBTLE TOPOGRAPHIC FLOW-FIELD CANVAS
-  ============================================================ */
-  function initFlowCanvas() {
-    const canvas = document.getElementById('flow-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
-
-    const PERM = new Uint8Array(512);
-    const p = [
-      151,160,137,91,90,15,131,13,201,95,96,53,194,233,7,225,140,36,103,30,69,142,8,99,37,240,21,10,23,
-      190,6,148,247,120,234,75,0,26,197,62,94,252,219,203,117,35,11,32,57,177,33,88,237,149,56,87,174,20,
-      125,136,171,168,68,175,74,165,71,134,139,48,27,166,77,146,158,231,83,111,229,122,60,211,133,230,220,
-      105,92,41,55,46,245,40,244,102,143,54,65,25,63,161,1,216,80,73,209,76,132,187,208,89,18,169,200,196,
-      135,130,116,188,159,86,164,100,109,198,173,186,3,64,52,217,226,250,124,123,5,202,38,147,118,126,255,
-      82,85,212,207,206,59,227,47,16,58,17,182,189,28,42,223,183,170,213,119,248,152,2,44,154,163,70,221,
-      153,101,155,167,43,172,9,129,22,39,253,19,98,108,110,79,113,224,232,178,185,112,104,218,246,97,228,
-      251,34,242,193,238,210,144,12,191,179,162,241,81,51,145,235,249,14,239,107,49,192,214,31,181,199,106,
-      157,184,84,204,176,115,121,50,45,127,4,150,254,138,236,205,93,222,114,67,29,24,72,243,141,128,195,78,
-      66,215,61,156,180
-    ];
-    for (let i = 0; i < 512; i++) PERM[i] = p[i & 255];
-
-    function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
-    function lerp(a, b, t) { return a + t * (b - a); }
-    function grad(hash, x, y) {
-      const h = hash & 7;
-      const u = h < 4 ? x : y;
-      const v = h < 4 ? y : x;
-      return ((h & 1) ? -u : u) + ((h & 2) ? -2.0 * v : 2.0 * v);
-    }
-    function noise2D(x, y) {
-      const X = Math.floor(x) & 255;
-      const Y = Math.floor(y) & 255;
-      const xf = x - Math.floor(x);
-      const yf = y - Math.floor(y);
-      const u = fade(xf);
-      const v = fade(yf);
-      const aa = PERM[PERM[X] + Y];
-      const ab = PERM[PERM[X] + Y + 1];
-      const ba = PERM[PERM[X + 1] + Y];
-      const bb = PERM[PERM[X + 1] + Y + 1];
-      return lerp(
-        lerp(grad(aa, xf, yf), grad(ba, xf - 1, yf), u),
-        lerp(grad(ab, xf, yf - 1), grad(bb, xf - 1, yf - 1), u),
-        v
-      ) * 0.45;
-    }
-
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let lineCount = 0;
-    let stepsPerLine = 22;
-    let stepLen = 14;
-    let seedsX = new Float32Array(0);
-    let seedsY = new Float32Array(0);
-
-    let pointerX = -9999;
-    let pointerY = -9999;
-    let smoothPX = -9999;
-    let smoothPY = -9999;
-    let pointerActive = false;
-
-    function configureGrid() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      const isMobile = width < 768;
-      const lowPower = (navigator.hardwareConcurrency || 8) <= 4;
-      const maxDpr = isMobile || lowPower ? 1.25 : 1.5;
-      dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const cols = isMobile ? 7 : lowPower ? 10 : 14;
-      const rows = isMobile ? 6 : lowPower ? 8 : 10;
-      stepsPerLine = isMobile ? 16 : 22;
-      stepLen = isMobile ? 12 : 14;
-      lineCount = cols * rows;
-
-      seedsX = new Float32Array(lineCount);
-      seedsY = new Float32Array(lineCount);
-
-      let idx = 0;
-      const cellW = width / cols;
-      const cellH = height / rows;
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const jitterX = Math.sin((r * 31 + c * 17) * 1.37) * 0.28;
-          const jitterY = Math.cos((r * 19 + c * 29) * 1.13) * 0.28;
-          seedsX[idx] = (c + 0.5 + jitterX) * cellW;
-          seedsY[idx] = (r + 0.5 + jitterY) * cellH;
-          idx++;
-        }
-      }
-    }
-
-    let phase = 0;
-    let lastDraw = 0;
-    let animId = 0;
-
-    function renderField(now) {
-      animId = 0;
-      if (document.hidden) return;
-
-      if (!prefersReduced() && lastDraw && now - lastDraw < 33) {
-        animId = requestAnimationFrame(renderField);
-        return;
-      }
-      lastDraw = now || performance.now();
-
-      if (!prefersReduced()) {
-        phase += 0.0022;
-      }
-
-      if (pointerActive && finePointerQuery.matches) {
-        smoothPX += (pointerX - smoothPX) * 0.08;
-        smoothPY += (pointerY - smoothPY) * 0.08;
-      }
-
-      ctx.clearRect(0, 0, width, height);
-      ctx.lineWidth = 0.8;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = `rgba(213, 213, 213, ${BACKGROUND_INTENSITY})`;
-
-      const scale = 0.0017;
-      ctx.beginPath();
-
-      for (let i = 0; i < lineCount; i++) {
-        let x = seedsX[i];
-        let y = seedsY[i];
-        ctx.moveTo(x, y);
-
-        for (let s = 0; s < stepsPerLine; s++) {
-          const angle = noise2D(x * scale + phase, y * scale - phase * 0.65) * Math.PI * 2.1;
-          let vx = Math.cos(angle);
-          let vy = Math.sin(angle);
-
-          if (pointerActive && finePointerQuery.matches) {
-            const dx = x - smoothPX;
-            const dy = y - smoothPY;
-            const distSq = dx * dx + dy * dy;
-            if (distSq < 40000 && distSq > 4) {
-              const dist = Math.sqrt(distSq);
-              const influence = (1 - dist / 200) * 0.28;
-              vx += (-dy / dist) * influence;
-              vy += (dx / dist) * influence;
-            }
-          }
-
-          x += vx * stepLen;
-          y += vy * stepLen;
-          ctx.lineTo(x, y);
-        }
-      }
-      ctx.stroke();
-
-      if (!prefersReduced()) {
-        animId = requestAnimationFrame(renderField);
-      }
-    }
-
-    window.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse' || !finePointerQuery.matches || prefersReduced()) return;
-      if (!pointerActive) {
-        smoothPX = e.clientX;
-        smoothPY = e.clientY;
-        pointerActive = true;
-      }
-      pointerX = e.clientX;
-      pointerY = e.clientY;
-    }, { passive: true });
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        if (animId) cancelAnimationFrame(animId);
-        animId = 0;
-      } else if (!prefersReduced() && !animId) {
-        lastDraw = 0;
-        animId = requestAnimationFrame(renderField);
-      }
-    });
-
-    if (typeof reducedMotionQuery.addEventListener === 'function') {
-      reducedMotionQuery.addEventListener('change', () => {
-        if (animId) { cancelAnimationFrame(animId); animId = 0; }
-        renderField(performance.now());
-      });
-    }
-
-    configureGrid();
-    renderField(performance.now());
-
-    let resizeTimer = 0;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => {
-        configureGrid();
-        renderField(performance.now());
-      }, 120);
-    }, { passive: true });
-  }
-
-  /* ============================================================
      INIT SEQUENCE
   ============================================================ */
   const reveals = initReveals();
@@ -3899,7 +3844,83 @@ html.no-js .exhibition-slide {
     reveals.triggerLoad();
   });
 
-  requestAnimationFrame(() => initFlowCanvas());
+})();
+</script>
+<script>
+(() => {
+  const videos = [document.getElementById('cloud-video'), document.getElementById('closing-video')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const closing = document.querySelector('.closing');
+  if (!reduced.matches && 'IntersectionObserver' in window) {
+    const reveal = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) { closing.classList.add('is-entering'); reveal.disconnect(); }
+    }, { threshold: 0.1 });
+    reveal.observe(closing);
+  }
+  function syncVideo() {
+    videos.forEach(video => {
+      if (document.hidden || reduced.matches) video.pause();
+      else video.play().catch(() => {});
+    });
+  }
+  document.addEventListener('visibilitychange', syncVideo);
+  reduced.addEventListener('change', syncVideo);
+  syncVideo();
+
+  // Animate scenery only, and stop scheduling frames once it settles.
+  const pointerMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const scenery = [
+    { element: document.querySelector('.cloud-background'), x: 14, y: 10 },
+    { element: document.querySelector('.closing-scene'), x: 4, y: 3 }
+  ];
+  let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+  let parallaxFrame = 0, previousTime = 0;
+
+  function paintParallax() {
+    scenery.forEach(({ element, x, y }) => {
+      element.style.setProperty('--scene-x', `${(currentX * x).toFixed(3)}px`);
+      element.style.setProperty('--scene-y', `${(currentY * y).toFixed(3)}px`);
+    });
+  }
+  function resetParallax() {
+    cancelAnimationFrame(parallaxFrame);
+    parallaxFrame = previousTime = 0;
+    targetX = targetY = currentX = currentY = 0;
+    paintParallax();
+  }
+  function animateParallax(time) {
+    parallaxFrame = 0;
+    if (!pointerMotion.matches || document.hidden) { resetParallax(); return; }
+    const elapsed = previousTime ? Math.min(time - previousTime, 64) : 16;
+    previousTime = time;
+    const ease = 1 - Math.exp(-elapsed / 120);
+    currentX += (targetX - currentX) * ease;
+    currentY += (targetY - currentY) * ease;
+    const settled = Math.abs(targetX - currentX) < .001 && Math.abs(targetY - currentY) < .001;
+    if (settled) { currentX = targetX; currentY = targetY; }
+    paintParallax();
+    if (!settled) parallaxFrame = requestAnimationFrame(animateParallax);
+    else previousTime = 0;
+  }
+  function requestParallax() {
+    if (!parallaxFrame && pointerMotion.matches && !document.hidden) {
+      parallaxFrame = requestAnimationFrame(animateParallax);
+    }
+  }
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !pointerMotion.matches || document.hidden) return;
+    targetX = -Math.max(-1, Math.min(1, (event.clientX / Math.max(innerWidth, 1)) * 2 - 1));
+    targetY = -Math.max(-1, Math.min(1, (event.clientY / Math.max(innerHeight, 1)) * 2 - 1));
+    requestParallax();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => {
+    targetX = targetY = 0;
+    requestParallax();
+  });
+  window.addEventListener('blur', resetParallax);
+  window.addEventListener('resize', resetParallax, { passive: true });
+  pointerMotion.addEventListener('change', resetParallax);
+  document.addEventListener('visibilitychange', resetParallax);
 })();
 </script>
 </body>
