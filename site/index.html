@@ -1164,6 +1164,22 @@ html.no-js .exhibition-slide {
   border: 1px solid var(--border-subtle);
   border-radius: 2px;
   overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 240ms var(--ease-out),
+              transform 300ms var(--ease-out),
+              visibility 0s linear 240ms;
+}
+
+.contact-stage-preview.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 240ms var(--ease-out),
+              transform 300ms var(--ease-out),
+              visibility 0s linear 0s;
 }
 
 .contact-preview-bar {
@@ -1907,6 +1923,7 @@ html.no-js .exhibition-slide {
   .slide-frame,
   .explore-center-wrap,
   .exhibition-mini-nav,
+  .contact-stage-preview,
   .contact-preview-pane,
   .contact-popover,
   .contact-popover-media img,
@@ -2443,7 +2460,7 @@ html.no-js .exhibition-slide {
             <span id="preview-bar-domain">vivekshukla10700@gmail.com</span>
           </div>
           <div class="contact-preview-viewport">
-            <div class="contact-preview-pane is-active" data-preview-pane="email">
+            <div class="contact-preview-pane" data-preview-pane="email">
               <div class="contact-card-sheet">
                 <div class="sheet-meta">
                   <span>Direct message</span>
@@ -2487,7 +2504,7 @@ html.no-js .exhibition-slide {
       </div>
 
       <div class="contact-channels reveal-block" style="--delay:60ms">
-        <div class="contact-channel is-selected" data-channel="email">
+        <div class="contact-channel" data-channel="email">
           <span class="channel-index">01</span>
           <div class="channel-info">
             <span class="channel-label">Email</span>
@@ -3706,6 +3723,8 @@ html.no-js .exhibition-slide {
   };
 
   function initContactPreviews() {
+    const contactGrid = document.querySelector('.contact-grid');
+    const stage = document.getElementById('contact-stage-preview');
     const channelRows = Array.from(document.querySelectorAll('.contact-channel[data-channel]'));
     const previewPanes = Array.from(document.querySelectorAll('.contact-preview-pane[data-preview-pane]'));
     const barIndex = document.getElementById('preview-bar-index');
@@ -3715,11 +3734,24 @@ html.no-js .exhibition-slide {
     function setContactStage(channelKey) {
       const cfg = CONTACT_CHANNELS[channelKey];
       if (!cfg) return;
+      if (stage) {
+        stage.classList.add('is-visible');
+        stage.setAttribute('aria-hidden', 'false');
+      }
       channelRows.forEach(row => row.classList.toggle('is-selected', row.dataset.channel === channelKey));
       previewPanes.forEach(pane => pane.classList.toggle('is-active', pane.dataset.previewPane === channelKey));
       if (barIndex) barIndex.textContent = cfg.index;
       if (barLabel) barLabel.textContent = cfg.kind;
       if (barDomain) barDomain.textContent = cfg.domain;
+    }
+
+    function clearContactStage() {
+      if (stage) {
+        stage.classList.remove('is-visible');
+        stage.setAttribute('aria-hidden', 'true');
+      }
+      channelRows.forEach(row => row.classList.remove('is-selected'));
+      previewPanes.forEach(pane => pane.classList.remove('is-active'));
     }
 
     channelRows.forEach(row => {
@@ -3730,6 +3762,13 @@ html.no-js .exhibition-slide {
         if (!e.target.closest('a, button')) setContactStage(key);
       });
     });
+
+    if (contactGrid) {
+      contactGrid.addEventListener('pointerleave', clearContactStage);
+      contactGrid.addEventListener('focusout', (event) => {
+        if (!contactGrid.contains(event.relatedTarget)) clearContactStage();
+      });
+    }
 
     // Floating Animated Destination Popover for header/intro contact links (GitHub, Email)
     const popover = document.getElementById('contact-popover');
