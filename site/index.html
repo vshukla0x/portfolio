@@ -2010,13 +2010,6 @@ html.no-js .exhibition-slide {
 .closing-line { display: block; overflow: hidden; padding: .06em .12em; }
 .closing-line:nth-child(2) { color: var(--quote-cloud); font-style: italic; }
 .closing-line span { display: block; }
-.closing-info { background-color: var(--bg-base); padding: clamp(40px, 6vw, 88px) 0 clamp(30px, 4vw, 60px); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: clamp(35px, 7vw, 110px); }
-.closing-description { max-width: 32ch; margin: 0; color: #c5beb5; font-size: 1rem; }
-.closing-group h3 { margin: 0 0 18px; font: 500 .875rem var(--font-sans); color: #b5aaa4; }
-.closing-group a { display: block; width: fit-content; padding: 6px 0; font-size: 1rem; text-decoration: none; }
-.closing-group a:hover { color: var(--accent); }
-.closing-contact a { border: 1px solid rgba(240,235,225,.35); padding: 9px 16px; margin-bottom: 8px; min-width: 130px; }
-.closing-contact a:hover { border-color: var(--accent); }
 .closing-scene {
   position: absolute;
   top: 0;
@@ -2100,8 +2093,6 @@ html.no-js .exhibition-slide {
 }
 @media (max-width: 700px) {
   .closing { padding-top: 160px; padding-bottom: 280px; }
-  .closing-info { grid-template-columns: 1fr 1fr; }
-  .closing-identity { grid-column: 1 / -1; }
 }
 
 </style>
@@ -2538,11 +2529,6 @@ html.no-js .exhibition-slide {
         <div class="background-blur"><span></span><span></span><span></span></div>
       </div>
     </section>
-    <div class="closing-info">
-      <div class="closing-identity"><p class="closing-description">Student developer exploring Linux, networking, and security</p></div>
-      <nav class="closing-group" aria-label="Explore"><h3>Explore</h3><a href="#work">Projects</a><a href="#about">Education</a><a href="#skills">Skills</a></nav>
-      <nav class="closing-group closing-contact" aria-label="Contact"><h3>Contact</h3><a href="https://www.linkedin.com/in/vivek-cyber53/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/vshukla0x" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:vivekshukla10700@gmail.com">Email</a></nav>
-    </div>
     <span class="visually-hidden" id="live-status" aria-live="polite"></span>
   </footer>
 </div>
