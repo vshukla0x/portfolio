@@ -25,7 +25,7 @@
   try{
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var seen = sessionStorage.getItem('vk_intro_seen') === '1';
-    if(!reduced && !seen){
+    if(!reduced && !seen && !window.location.hash){
       doc.classList.add('intro-pending');
     }
   }catch(e){}
@@ -75,6 +75,7 @@ html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 20px);
+  scroll-padding-bottom: calc(max(18px, env(safe-area-inset-bottom)) + 64px);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -143,6 +144,7 @@ a, button {
 
 .skip-link:focus {
   transform: translateY(0);
+  transition: none;
 }
 
 .visually-hidden {
@@ -278,6 +280,12 @@ html.reveal-ready .reveal-block.is-shown {
               opacity 460ms var(--ease-out) var(--delay, 0ms);
 }
 
+html.reveal-ready .reveal-block:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 /* ============================================================
    HEADER & ARISTIDE BENOIST SEGMENTED SCRUBBER
 ============================================================ */
@@ -285,10 +293,6 @@ html.reveal-ready .reveal-block.is-shown {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: transparent;
-}
-
-.site-header.is-scrolled {
   background-color: transparent;
 }
 
@@ -1012,9 +1016,16 @@ html.no-js .exhibition-slide {
   margin-top: clamp(24px, 3vw, 40px);
 }
 
+@media (max-width: 480px) {
+  .ledger-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+  }
+}
+
 .ledger-period,
 .education-period {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: .8125rem;
   font-variant-numeric: tabular-nums;
 }
@@ -1037,7 +1048,7 @@ html.no-js .exhibition-slide {
 
 .ledger-meta {
   margin: 8px 0 0;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: .875rem;
   line-height: 1.55;
 }
@@ -1053,7 +1064,7 @@ html.no-js .exhibition-slide {
 
 .education-label {
   margin: 0 0 8px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: .8125rem;
   font-weight: 500;
 }
@@ -1105,7 +1116,7 @@ html.no-js .exhibition-slide {
   min-height: 44px;
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--border-strong);
+  text-decoration-color: var(--text-muted);
   text-decoration-thickness: 1px;
   text-underline-offset: .16em;
 }
@@ -1115,7 +1126,7 @@ html.no-js .exhibition-slide {
   color: var(--accent);
 }
 
-.contact-heading-link:hover {
+.contact-heading-link:is(:hover, :focus-visible) {
   text-decoration-color: var(--accent);
 }
 
@@ -1595,7 +1606,7 @@ html.no-js .exhibition-slide {
   flex-wrap: wrap;
   font-size: .8125rem;
   font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* ============================================================
@@ -1683,6 +1694,7 @@ html.no-js .exhibition-slide {
 .dialog-body {
   padding: 24px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: grid;
   gap: 22px;
 }
@@ -1698,9 +1710,9 @@ html.no-js .exhibition-slide {
 .dialog-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.3125rem, 1.15rem + 0.55vw, 1.75rem);
+  font-size: clamp(1.625rem, 1.3rem + 0.8vw, 2.25rem);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.12;
   letter-spacing: -0.015em;
   color: var(--text-primary);
 }
@@ -1797,6 +1809,8 @@ html.no-js .exhibition-slide {
   border-color: var(--accent);
   color: var(--text-primary);
   background-color: var(--accent-soft);
+  text-decoration: underline;
+  text-underline-offset: .24em;
 }
 
 .dialog-grid {
@@ -1812,9 +1826,9 @@ html.no-js .exhibition-slide {
 
 .detail-block h3 {
   margin: 0 0 6px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-muted);
+  color: var(--text-primary);
 }
 
 .detail-block p,
@@ -1833,24 +1847,6 @@ html.no-js .exhibition-slide {
 
 .detail-block.is-wide {
   grid-column: 1 / -1;
-}
-
-.stack-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.stack-list li {
-  padding: 4px 9px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 2px;
-  font-size: 0.75rem;
-  color: var(--text-primary);
-  background-color: var(--bg-base);
 }
 
 /* ============================================================
@@ -2052,15 +2048,16 @@ html.no-js .exhibition-slide {
 .home-intro {
   padding-block: clamp(44px, 7.2vw, 108px) clamp(46px, 7vw, 100px);
 }
-.home-intro-grid {
+.home-intro-grid,
+.project-list-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.36fr) minmax(0, .8fr);
-  align-items: end;
+  grid-template-columns: minmax(0, 1.44fr) minmax(0, .95fr);
   gap: clamp(24px, 5.5vw, 76px);
 }
+.home-intro-grid { align-items: end; }
 .home-intro-title {
   margin: 0;
-  font: 400 clamp(3.25rem, 8.1vw, 7.25rem)/.96 var(--font-display);
+  font: 400 clamp(3.25rem, 8.1vw, 6rem)/.96 var(--font-display);
   letter-spacing: -.03em;
   text-wrap: balance;
 }
@@ -2089,11 +2086,6 @@ html.no-js .exhibition-slide {
 }
 .home-intro-link:hover { color: var(--accent); }
 
-@media (max-width: 760px) {
-  .home-intro-grid { grid-template-columns: 1fr; align-items: start; }
-  .home-intro-title { font-size: clamp(3rem, 11.5vw, 5.75rem); }
-}
-
 /* Vertical project index: genuine work on the left, quiet navigation on the right. */
 .scrubber-host { display: none; }
 .exhibition[hidden] { display: none; }
@@ -2102,12 +2094,7 @@ html.no-js .exhibition-slide {
   margin: 0 0 clamp(14px, 2.2vw, 26px);
   font: 400 clamp(1.875rem, 3vw, 2.625rem)/1.05 var(--font-display);
 }
-.project-list-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.44fr) minmax(0, .95fr);
-  gap: clamp(24px, 5.5vw, 76px);
-  align-items: start;
-}
+.project-list-grid { align-items: start; }
 .project-preview {
   position: sticky;
   top: calc(var(--header-h) + 24px);
@@ -2142,10 +2129,10 @@ html.no-js .exhibition-slide {
   border-bottom: 1px solid var(--border-subtle);
   color: inherit;
   text-decoration: none;
-  transition: color 180ms var(--ease-out);
+  transition: color 120ms var(--ease-out);
 }
 .project-list-card:is(.is-previewed, :focus-visible) { color: var(--accent); }
-.project-list-index { color: var(--text-muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.project-list-index { color: var(--text-secondary); font-size: .875rem; font-variant-numeric: tabular-nums; }
 .project-list-card.is-previewed .project-list-index { color: var(--accent); }
 .project-list-title {
   display: block;
@@ -2153,13 +2140,15 @@ html.no-js .exhibition-slide {
 }
 .project-list-category { display: block; margin-top: 5px; color: var(--text-secondary); font-size: .9375rem; }
 .project-list-thumb { display: none; }
-.project-list-arrow { align-self: center; justify-self: end; transition: transform 180ms var(--ease-out); }
+.project-list-arrow { align-self: center; justify-self: end; }
 @media (hover: hover) and (pointer: fine) {
   .project-list-card:hover { color: var(--accent); }
-  .project-list-card:hover .project-list-arrow { transform: translateX(2px); }
 }
 @media (max-width: 760px) {
-  .project-list-grid { grid-template-columns: 1fr; gap: 0; }
+  .home-intro-grid,
+  .project-list-grid { grid-template-columns: 1fr; align-items: start; }
+  .home-intro-title { font-size: clamp(3rem, 11.5vw, 5.75rem); }
+  .project-list-grid { gap: 0; }
   .project-preview { display: none; }
   .project-list-card {
     grid-template-columns: 1.45rem minmax(0, 1fr) clamp(52px, 16vw, 92px) 1rem;
@@ -2180,8 +2169,7 @@ html.no-js .exhibition-slide {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-list-card, .project-list-arrow { transition: none; }
-  .project-list-card:hover .project-list-arrow { transform: none; }
+  .project-list-card { transition: none; }
 }
 
 /* Cinematic closing */
@@ -2367,30 +2355,30 @@ html.no-js .exhibition-slide {
           <div class="project-list-image">
             <img id="project-preview-image" src="assets/first-set-showcase.webp" alt="First Set app screens showing the daily dashboard, workout logger, and nutrition macro targets" width="1440" height="900" decoding="async">
           </div>
-          <figcaption class="project-preview-caption" id="project-preview-caption" aria-live="polite">First Set · App screens</figcaption>
+          <figcaption class="project-preview-caption" id="project-preview-caption">First Set · App screens</figcaption>
         </figure>
         <nav class="project-list-buttons" aria-label="Choose a project">
-          <a class="project-list-card" data-vertical-project="0" href="https://github.com/vshukla0x/fit-forge-" aria-label="Explore First Set project">
+          <a class="project-list-card" data-vertical-project="0" href="https://github.com/vshukla0x/fit-forge-" aria-labelledby="work-first-set-title" aria-describedby="work-first-set-category">
             <span class="project-list-index" aria-hidden="true">01</span>
-            <span><span class="project-list-title">First Set</span><span class="project-list-category">Fitness &amp; routine organizer</span></span>
+            <span><span class="project-list-title" id="work-first-set-title">First Set</span><span class="project-list-category" id="work-first-set-category">Fitness &amp; routine organizer</span></span>
             <img class="project-list-thumb" src="assets/first-set-showcase.webp" alt="" width="1440" height="900" decoding="async" loading="lazy">
             <svg class="project-list-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="project-list-card" data-vertical-project="1" href="https://github.com/ThunderKhan/oasis" aria-label="Explore O.A.S.I.S. project">
+          <a class="project-list-card" data-vertical-project="1" href="https://github.com/ThunderKhan/oasis" aria-labelledby="work-oasis-title" aria-describedby="work-oasis-category">
             <span class="project-list-index" aria-hidden="true">02</span>
-            <span><span class="project-list-title">O.A.S.I.S.</span><span class="project-list-category">Oncology assessment &amp; screening support</span></span>
+            <span><span class="project-list-title" id="work-oasis-title">O.A.S.I.S.</span><span class="project-list-category" id="work-oasis-category">Oncology assessment &amp; screening support</span></span>
             <img class="project-list-thumb" src="assets/oasis-home.webp" alt="" width="1440" height="900" decoding="async" loading="lazy">
             <svg class="project-list-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="project-list-card" data-vertical-project="2" href="https://github.com/vshukla0x/better-tech-" aria-label="Explore Better Tech project">
+          <a class="project-list-card" data-vertical-project="2" href="https://github.com/vshukla0x/better-tech-" aria-labelledby="work-better-tech-title" aria-describedby="work-better-tech-category">
             <span class="project-list-index" aria-hidden="true">03</span>
-            <span><span class="project-list-title">Better Tech</span><span class="project-list-category">Operating system recommendation guide</span></span>
-            <img class="project-list-thumb" src="assets/better-tech-home-960.webp" alt="" width="1440" height="900" decoding="async" loading="lazy">
+            <span><span class="project-list-title" id="work-better-tech-title">Better Tech</span><span class="project-list-category" id="work-better-tech-category">Operating system recommendation guide</span></span>
+            <img class="project-list-thumb" src="assets/better-tech-home-960.webp" alt="" width="960" height="600" decoding="async" loading="lazy">
             <svg class="project-list-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="project-list-card" data-vertical-project="3" href="https://github.com/ThunderKhan/iet-grid" aria-label="Explore IET Grid project">
+          <a class="project-list-card" data-vertical-project="3" href="https://github.com/ThunderKhan/iet-grid" aria-labelledby="work-iet-grid-title" aria-describedby="work-iet-grid-category">
             <span class="project-list-index" aria-hidden="true">04</span>
-            <span><span class="project-list-title">IET Grid</span><span class="project-list-category">Campus scheduling &amp; classroom management</span></span>
+            <span><span class="project-list-title" id="work-iet-grid-title">IET Grid</span><span class="project-list-category" id="work-iet-grid-category">Campus scheduling &amp; classroom management</span></span>
             <img class="project-list-thumb" src="assets/iet-grid.webp" alt="" width="1440" height="900" decoding="async" loading="lazy">
             <svg class="project-list-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
@@ -2402,7 +2390,7 @@ html.no-js .exhibition-slide {
         <div class="minimized-grid" id="minimized-grid" aria-label="Minimized project index">
           <button type="button" class="mini-card" data-expand-index="0" aria-label="Expand First Set exhibition preview">
             <div class="mini-card-frame">
-              <img src="assets/first-set-showcase.webp" alt="First Set fitness web application preview" width="1440" height="900" loading="eager" decoding="async">
+              <img src="assets/first-set-showcase.webp" alt="First Set fitness web application preview" width="1440" height="900" loading="lazy" decoding="async">
             </div>
             <div class="mini-card-meta">
               <span class="mini-card-label">
@@ -2415,7 +2403,7 @@ html.no-js .exhibition-slide {
 
           <button type="button" class="mini-card" data-expand-index="1" aria-label="Expand O.A.S.I.S. exhibition preview">
             <div class="mini-card-frame">
-              <img src="assets/oasis-home.webp" alt="O.A.S.I.S. oncology screening platform preview" width="1440" height="900" loading="eager" decoding="async">
+              <img src="assets/oasis-home.webp" alt="O.A.S.I.S. oncology screening platform preview" width="1440" height="900" loading="lazy" decoding="async">
             </div>
             <div class="mini-card-meta">
               <span class="mini-card-label">
@@ -2428,7 +2416,7 @@ html.no-js .exhibition-slide {
 
           <button type="button" class="mini-card" data-expand-index="2" aria-label="Expand Better Tech exhibition preview">
             <div class="mini-card-frame">
-              <img src="assets/better-tech-home.webp" alt="Better Tech operating system recommendation preview" width="1440" height="900" loading="eager" decoding="async">
+              <img src="assets/better-tech-home.webp" alt="Better Tech operating system recommendation preview" width="1440" height="900" loading="lazy" decoding="async">
             </div>
             <div class="mini-card-meta">
               <span class="mini-card-label">
@@ -2441,7 +2429,7 @@ html.no-js .exhibition-slide {
 
           <button type="button" class="mini-card" data-expand-index="3" aria-label="Expand IET Grid exhibition preview">
             <div class="mini-card-frame">
-              <img src="assets/iet-grid.webp" alt="IET Grid campus scheduling platform preview" width="1440" height="900" loading="eager" decoding="async">
+              <img src="assets/iet-grid.webp" alt="IET Grid campus scheduling platform preview" width="1440" height="900" loading="lazy" decoding="async">
             </div>
             <div class="mini-card-meta">
               <span class="mini-card-label">
@@ -2469,28 +2457,28 @@ html.no-js .exhibition-slide {
             <div class="exhibition-track" id="exhibition-track">
               <article class="exhibition-slide is-active" data-index="0">
                 <div class="slide-frame">
-                  <img src="assets/first-set-showcase.webp" alt="First Set fitness web application screens showing daily dashboard, workout set logger, and nutrition macro targets" width="1440" height="900" loading="eager" fetchpriority="high" decoding="async">
+                  <img src="assets/first-set-showcase.webp" alt="First Set fitness web application screens showing daily dashboard, workout set logger, and nutrition macro targets" width="1440" height="900" loading="lazy" decoding="async">
                   <button class="slide-trigger" type="button" data-open-project="0" aria-label="Open project details for First Set"></button>
                 </div>
               </article>
 
               <article class="exhibition-slide" data-index="1">
                 <div class="slide-frame">
-                  <img src="assets/oasis-home.webp" alt="O.A.S.I.S. oncology screening support interface displaying oral, breast, and cervical clinical pathways" width="1440" height="900" loading="eager" decoding="async">
+                  <img src="assets/oasis-home.webp" alt="O.A.S.I.S. oncology screening support interface displaying oral, breast, and cervical clinical pathways" width="1440" height="900" loading="lazy" decoding="async">
                   <button class="slide-trigger" type="button" data-open-project="1" aria-label="Open project details for O.A.S.I.S."></button>
                 </div>
               </article>
 
               <article class="exhibition-slide" data-index="2">
                 <div class="slide-frame">
-                  <img src="assets/better-tech-home.webp" alt="Better Tech operating system recommendation homepage featuring Windows, macOS, and Linux comparison" width="1440" height="900" loading="eager" decoding="async">
+                  <img src="assets/better-tech-home.webp" alt="Better Tech operating system recommendation homepage featuring Windows, macOS, and Linux comparison" width="1440" height="900" loading="lazy" decoding="async">
                   <button class="slide-trigger" type="button" data-open-project="2" aria-label="Open project details for Better Tech"></button>
                 </div>
               </article>
 
               <article class="exhibition-slide" data-index="3">
                 <div class="slide-frame">
-                  <img src="assets/iet-grid.webp" alt="IET Grid login and campus workspace entry screen showing IET DDUGU branding" width="1440" height="900" loading="eager" decoding="async">
+                  <img src="assets/iet-grid.webp" alt="IET Grid login and campus workspace entry screen showing IET DDUGU branding" width="1440" height="900" loading="lazy" decoding="async">
                   <button class="slide-trigger" type="button" data-open-project="3" aria-label="Open project details for IET Grid"></button>
                 </div>
               </article>
@@ -2580,9 +2568,9 @@ html.no-js .exhibition-slide {
           <span class="ledger-period">2026–27</span>
           <div class="ledger-event">
             <h3 class="ledger-title">Build with AI: DevOps, Season 1</h3>
-            <p class="ledger-result">3rd place (second runner-up)</p>
+            <p class="ledger-result">3rd place</p>
             <p class="ledger-meta">
-              <span>Team member, std::zero · IET Grid</span>
+              <span>IET Grid · Member of team std::zero</span>
               <span>Google Developer Groups On Campus, Deen Dayal Upadhyaya Gorakhpur University</span>
             </p>
           </div>
@@ -2593,7 +2581,7 @@ html.no-js .exhibition-slide {
           <div class="ledger-event">
             <h3 class="ledger-title">Smart India Hackathon</h3>
             <p class="ledger-result">Qualified</p>
-            <p class="ledger-meta">O.A.S.I.S. · Collaborative team project</p>
+            <p class="ledger-meta">Team project: O.A.S.I.S.</p>
           </div>
         </li>
       </ul>
@@ -2615,7 +2603,7 @@ html.no-js .exhibition-slide {
         </div>
 
         <div class="reveal-block" style="--delay:80ms">
-          <p class="about-body">For Better Tech, I used hardware limits and app compatibility to help people narrow down their operating system choices. I’m still deciding where to specialize across web development, Linux, networking and security.</p>
+          <p class="about-body">I built Better Tech to help people choose an operating system that runs on their hardware and supports the apps they need. I’m still exploring web development, Linux, networking and security before choosing a specialty.</p>
 
           <ul class="focus-list" id="skills" aria-label="Technical areas and tools">
             <li class="focus-item">
@@ -2640,7 +2628,7 @@ html.no-js .exhibition-slide {
   <footer class="wrap section-band" id="contact">
     <div class="contact-grid">
       <h2 class="section-heading reveal-block" style="--delay:0ms">
-        <a class="contact-heading-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vivekshukla10700@gmail.com" target="_blank" rel="noopener noreferrer">Get in touch.<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 12.5l9-9m-7 0h7v7"/></svg><span class="visually-hidden"> (opens Gmail in a new tab)</span></a>
+        <a class="contact-heading-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vivekshukla10700@gmail.com" target="_blank" rel="noopener noreferrer">Get in touch.<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 12.5l9-9m-7 0h7v7"/></svg><span class="visually-hidden"> (opens Gmail compose in a new tab)</span></a>
       </h2>
       <div class="reveal-block" style="--delay:60ms">
         <p class="contact-copy">Open to internships, junior opportunities and collaborative projects.</p>
@@ -2653,7 +2641,7 @@ html.no-js .exhibition-slide {
     <section class="closing" aria-label="Closing">
       <p class="closing-quote"><span class="closing-line"><span>There’s no paradise</span></span><span class="closing-line"><span>for you to escape to.</span></span></p>
       <div class="closing-scene" aria-hidden="true">
-        <img src="assets/closing-poster.jpg" alt="" width="1280" height="720">
+        <img src="assets/closing-poster.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
         <video id="closing-video" muted loop playsinline preload="none" data-src="assets/closing-scene.mp4"></video>
         <div class="background-blur"><span></span><span></span><span></span></div>
       </div>
@@ -2902,7 +2890,7 @@ html.no-js .exhibition-slide {
     let seen = false;
     try { seen = sessionStorage.getItem('vk_intro_seen') === '1'; } catch (e) {}
 
-    if (!curtain || prefersReduced() || seen) {
+    if (!curtain || prefersReduced() || seen || window.location.hash) {
       document.documentElement.classList.remove('intro-pending');
       if (curtain) curtain.remove();
       onComplete();
@@ -2912,40 +2900,58 @@ html.no-js .exhibition-slide {
     const greetings = ['Hello', 'नमस्ते', 'Bonjour', 'Hola', 'Ciao', 'こんにちは'];
     const durations = [440, 155, 155, 155, 155, 240];
     let step = 0;
+    let greetingTimer, revealTimer, cleanupTimer;
+    let contentRevealed = false;
 
     greetingEl.classList.add('is-visible');
 
-    function finishCurtain() {
+    function revealContent() {
+      if (contentRevealed) return;
+      contentRevealed = true;
+      onComplete();
+    }
+
+    function removeCurtain() {
+      window.clearTimeout(greetingTimer);
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(cleanupTimer);
+      document.removeEventListener('focusin', removeCurtain);
+      reducedMotionQuery.removeEventListener('change', onMotionPreference);
       try { sessionStorage.setItem('vk_intro_seen', '1'); } catch (e) {}
+      document.documentElement.classList.remove('intro-pending');
+      curtain.remove();
+      revealContent();
+    }
+
+    function onMotionPreference() {
+      if (prefersReduced()) removeCurtain();
+    }
+
+    function finishCurtain() {
       if (curvePath) {
         curvePath.setAttribute('d', 'M0,0 L1440,0 L1440,0 Q720,0 0,0 Z');
       }
       curtain.classList.add('is-leaving');
-      window.setTimeout(onComplete, 260);
-      curtain.addEventListener('transitionend', () => {
-        document.documentElement.classList.remove('intro-pending');
-        curtain.remove();
-      }, { once: true });
-      window.setTimeout(() => {
-        if (curtain.parentNode) {
-          document.documentElement.classList.remove('intro-pending');
-          curtain.remove();
-        }
-      }, 900);
+      revealTimer = window.setTimeout(revealContent, 260);
+      curtain.addEventListener('transitionend', removeCurtain, { once: true });
+      cleanupTimer = window.setTimeout(removeCurtain, 900);
     }
 
     function nextGreeting() {
-      if (step >= greetings.length - 1) {
-        window.setTimeout(finishCurtain, durations[step]);
-        return;
-      }
-      window.setTimeout(() => {
+      greetingTimer = window.setTimeout(() => {
+        if (step >= greetings.length - 1) {
+          finishCurtain();
+          return;
+        }
         step += 1;
         wordEl.textContent = greetings[step];
         nextGreeting();
       }, durations[step]);
     }
 
+    // The decorative greeting should never cover an already-focused control.
+    document.addEventListener('focusin', removeCurtain, { once: true });
+    reducedMotionQuery.addEventListener('change', onMotionPreference);
     nextGreeting();
   }
 
@@ -2957,34 +2963,14 @@ html.no-js .exhibition-slide {
     const introBlocks = document.querySelectorAll('.intro-links.reveal-block');
     const scrollMasks = document.querySelectorAll('.mask-inner[data-scroll-reveal]');
     const scrollBlocks = document.querySelectorAll('main > section:not(.intro-strip) .reveal-block, footer .reveal-block');
-    const allScrollTargets = [...scrollMasks, ...scrollBlocks];
-
-    if (prefersReduced()) {
-      loadMasks.forEach(el => el.classList.add('is-shown'));
-      introBlocks.forEach(el => el.classList.add('is-shown'));
-      allScrollTargets.forEach(el => el.classList.add('is-shown'));
-      return { triggerLoad() {} };
-    }
+    if (prefersReduced() || typeof IntersectionObserver !== 'function') return { triggerLoad() {} };
 
     document.documentElement.classList.add('reveal-ready');
-
-    function revealVisibleScrollItems() {
-      const vh = window.innerHeight || 900;
-      allScrollTargets.forEach(el => {
-        if (el.classList.contains('is-shown')) return;
-        const host = el.closest('.mask-line') || el;
-        const rect = host.getBoundingClientRect();
-        if (rect.top <= vh + 24) {
-          el.classList.add('is-shown');
-        }
-      });
-    }
 
     function triggerLoad() {
       requestAnimationFrame(() => {
         loadMasks.forEach(el => el.classList.add('is-shown'));
         introBlocks.forEach(el => el.classList.add('is-shown'));
-        revealVisibleScrollItems();
       });
     }
 
@@ -3002,7 +2988,6 @@ html.no-js .exhibition-slide {
 
     scrollMasks.forEach(el => observer.observe(el.closest('.mask-line') || el));
     scrollBlocks.forEach(el => observer.observe(el));
-    window.addEventListener('scroll', revealVisibleScrollItems, { passive: true });
 
     return { triggerLoad };
   }
@@ -3010,30 +2995,25 @@ html.no-js .exhibition-slide {
   /* ============================================================
      3. SYNCHRONIZED EXHIBITION & ARISTIDE BENOIST SCRUBBER
   ============================================================ */
-  const exhibitionSection = document.querySelector('section.exhibition');
-  const minimizedGrid = document.getElementById('minimized-grid');
-  const miniCards = Array.from(document.querySelectorAll('.mini-card'));
-  const minimizeBtn = document.getElementById('minimize-exhibition');
-  const stage = document.getElementById('exhibition-stage');
-  const track = document.getElementById('exhibition-track');
-  const slides = Array.from(track.querySelectorAll('.exhibition-slide'));
-  const slideImages = slides.map(s => s.querySelector('img'));
+  const exhibitionSection = document.querySelector('section.exhibition:not([hidden])');
+  const exhibitionNode = id => exhibitionSection ? document.getElementById(id) : null;
+  const minimizedGrid = exhibitionNode('minimized-grid');
+  const miniCards = exhibitionSection ? Array.from(exhibitionSection.querySelectorAll('.mini-card')) : [];
+  const minimizeBtn = exhibitionNode('minimize-exhibition');
+  const stage = exhibitionNode('exhibition-stage');
+  const track = exhibitionNode('exhibition-track');
+  const slides = track ? Array.from(track.querySelectorAll('.exhibition-slide')) : [];
+  const slideImages = slides.map(slide => slide.querySelector('img'));
 
-  const activeIndexEl = document.getElementById('active-index');
-  const activeCategoryEl = document.getElementById('active-category');
-  const activeTitleEl = document.getElementById('active-title');
-  const activeCaptionEl = document.getElementById('active-caption');
-  const activeLiveLink = document.getElementById('active-live-link');
-  const siteHeader = document.getElementById('site-header');
-  if (siteHeader) {
-    window.addEventListener('scroll', () => {
-      siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
-    }, { passive: true });
-  }
-  const exploreActiveBtn = document.getElementById('explore-active');
-  const prevBtn = document.getElementById('prev-project');
-  const nextBtn = document.getElementById('next-project');
-  const projectDialogEl = document.getElementById('project-dialog');
+  const activeIndexEl = exhibitionNode('active-index');
+  const activeCategoryEl = exhibitionNode('active-category');
+  const activeTitleEl = exhibitionNode('active-title');
+  const activeCaptionEl = exhibitionNode('active-caption');
+  const activeLiveLink = exhibitionNode('active-live-link');
+  const exploreActiveBtn = exhibitionNode('explore-active');
+  const prevBtn = exhibitionNode('prev-project');
+  const nextBtn = exhibitionNode('next-project');
+  const projectDialogEl = exhibitionNode('project-dialog');
 
   let dialogClosedRecently = false;
   if (projectDialogEl) {
@@ -3044,8 +3024,8 @@ html.no-js .exhibition-slide {
   }
 
   const scrubbers = [
-    document.getElementById('scrubber-desktop'),
-    document.getElementById('scrubber-mobile')
+    exhibitionNode('scrubber-desktop'),
+    exhibitionNode('scrubber-mobile')
   ].filter(Boolean);
 
   // Build 24 thin vertical tick marks inside each scrubber
@@ -3422,13 +3402,13 @@ html.no-js .exhibition-slide {
     minimizeBtn.addEventListener('click', () => minimizeExhibition(true));
   }
 
-  prevBtn.addEventListener('click', () => goToProject(gallery.activeIndex - 1));
-  nextBtn.addEventListener('click', () => goToProject(gallery.activeIndex + 1));
+  prevBtn?.addEventListener('click', () => goToProject(gallery.activeIndex - 1));
+  nextBtn?.addEventListener('click', () => goToProject(gallery.activeIndex + 1));
 
   // Gallery Pointer Drag & Velocity Snap
   let gDrag = null;
 
-  stage.addEventListener('pointerdown', (e) => {
+  stage?.addEventListener('pointerdown', (e) => {
     if (!gallery.expanded) return;
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     gDrag = {
@@ -3444,7 +3424,7 @@ html.no-js .exhibition-slide {
     };
   });
 
-  stage.addEventListener('pointermove', (e) => {
+  stage?.addEventListener('pointermove', (e) => {
     if (!gDrag || e.pointerId !== gDrag.pointerId || gDrag.cancelled) return;
     const dx = e.clientX - gDrag.startX;
     const dy = e.clientY - gDrag.startY;
@@ -3498,12 +3478,12 @@ html.no-js .exhibition-slide {
     goToProject(Math.round(clampProgress(gallery.current + throwOffset)));
   }
 
-  stage.addEventListener('pointerup', endGalleryDrag);
-  stage.addEventListener('pointercancel', endGalleryDrag);
+  stage?.addEventListener('pointerup', endGalleryDrag);
+  stage?.addEventListener('pointercancel', endGalleryDrag);
 
   // Horizontal Trackpad / Mouse Wheel (never blocks vertical scroll)
   let wheelTimer = 0;
-  stage.addEventListener('wheel', (e) => {
+  stage?.addEventListener('wheel', (e) => {
     if (!gallery.expanded) return;
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 3) return;
     e.preventDefault();
@@ -3592,7 +3572,7 @@ html.no-js .exhibition-slide {
   });
 
   // Keyboard navigation inside exhibition viewport & Escape to minimize
-  stage.addEventListener('keydown', (e) => {
+  stage?.addEventListener('keydown', (e) => {
     if (!gallery.expanded) return;
     if (e.key === 'ArrowRight') {
       e.preventDefault();
@@ -3603,11 +3583,13 @@ html.no-js .exhibition-slide {
     }
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && gallery.expanded && (!projectDialogEl || !projectDialogEl.open) && !dialogClosedRecently) {
-      minimizeExhibition(true);
-    }
-  });
+  if (exhibitionSection) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && gallery.expanded && (!projectDialogEl || !projectDialogEl.open) && !dialogClosedRecently) {
+        minimizeExhibition(true);
+      }
+    });
+  }
 
   /* ============================================================
      4. ACCESSIBLE PROJECT DETAIL DIALOG
@@ -3643,14 +3625,16 @@ html.no-js .exhibition-slide {
 
     dialogLinks.replaceChildren();
     if (p.liveUrl) {
-      const live = createEl('a', 'dialog-btn is-primary', 'Live application');
+      const live = createEl('a', 'dialog-btn is-primary', 'Open live site');
+      live.appendChild(createEl('span', 'visually-hidden', ' (opens in a new tab)'));
       live.href = p.liveUrl;
       live.target = '_blank';
       live.rel = 'noopener noreferrer';
       dialogLinks.appendChild(live);
     }
     if (p.sourceUrl) {
-      const src = createEl('a', 'dialog-btn', 'Source code');
+      const src = createEl('a', 'dialog-btn', 'View source');
+      src.appendChild(createEl('span', 'visually-hidden', ' (opens in a new tab)'));
       src.href = p.sourceUrl;
       src.target = '_blank';
       src.rel = 'noopener noreferrer';
@@ -3687,8 +3671,8 @@ html.no-js .exhibition-slide {
       { heading: 'Key features', list: p.features, wide: true },
       { heading: 'Team & role', text: p.team },
       { heading: 'Achievement', text: p.achievement },
-      { heading: 'Technology stack', tags: p.stack, wide: true },
-      { heading: 'Scope & documented limitations', text: p.limitations, wide: true }
+      { heading: 'Scope & limitations', text: p.limitations, wide: true },
+      { heading: 'Technology stack', text: p.stack.join(', '), wide: true }
     ];
 
     blocks.forEach(item => {
@@ -3698,10 +3682,6 @@ html.no-js .exhibition-slide {
         const ul = createEl('ul');
         item.list.forEach(liText => ul.appendChild(createEl('li', '', liText)));
         block.appendChild(ul);
-      } else if (item.tags) {
-        const ul = createEl('ul', 'stack-list');
-        item.tags.forEach(t => ul.appendChild(createEl('li', '', t)));
-        block.appendChild(ul);
       } else {
         block.appendChild(createEl('p', '', item.text));
       }
@@ -3710,8 +3690,9 @@ html.no-js .exhibition-slide {
 
     if (typeof dialog.showModal === 'function') {
       dialog.showModal();
+      document.getElementById('dialog-body').scrollTop = 0;
       document.body.style.overflow = 'hidden';
-      dialogClose.focus();
+      dialogClose.focus({ preventScroll: true });
     }
   }
 
@@ -3720,9 +3701,11 @@ html.no-js .exhibition-slide {
   }
 
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
     document.body.style.overflow = '';
-    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-      lastTriggerEl.focus({ preventScroll: true });
+    const focus = document.activeElement;
+    if (focus === document.body || dialog.contains(focus)) {
+      lastTriggerEl?.focus({ preventScroll: true });
     }
   });
 
@@ -3793,7 +3776,7 @@ html.no-js .exhibition-slide {
     });
   });
 
-  exploreActiveBtn.addEventListener('click', () => {
+  exploreActiveBtn?.addEventListener('click', () => {
     openProjectDialog(gallery.activeIndex, exploreActiveBtn);
   });
 
@@ -4045,8 +4028,10 @@ html.no-js .exhibition-slide {
      INIT SEQUENCE
   ============================================================ */
   const reveals = initReveals();
-  measureGallery();
-  window.addEventListener('resize', measureGallery, { passive: true });
+  if (exhibitionSection) {
+    measureGallery();
+    window.addEventListener('resize', measureGallery, { passive: true });
+  }
 
   initIntroCurtain(() => {
     reveals.triggerLoad();
@@ -4062,7 +4047,8 @@ html.no-js .exhibition-slide {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const closing = document.querySelector('.closing');
   let closingVisible = false;
-  let motionPaused = false;
+  // A data-saving browser gets the poster first and can opt into motion from the dock.
+  let motionPaused = navigator.connection?.saveData === true;
 
   function motionIsPaused() {
     return motionPaused || reduced.matches;
@@ -4088,7 +4074,7 @@ html.no-js .exhibition-slide {
     video.addEventListener('pause', () => video.parentElement.classList.remove('is-playing'));
   });
 
-  if ('IntersectionObserver' in window) {
+  if (typeof IntersectionObserver === 'function') {
     const sceneObserver = new IntersectionObserver(([entry]) => {
       closingVisible = entry.isIntersecting;
       if (!reduced.matches && entry.intersectionRatio >= 0.1) closing.classList.add('is-entering');
