@@ -6,7 +6,7 @@ Source for [vivekk.me](https://vivekk.me/), a single-file student portfolio show
 
 The live website is served from the static `site/` directory:
 
-- `site/index.html` — self-contained HTML5, CSS3, Vanilla JS, and flow-field Canvas implementation.
+- `site/index.html` — portfolio markup, styling and vanilla JavaScript interactions.
 - `site/assets/*.webp` — actual application screenshots in crisp 16:10 WebP assets.
 - `site/CNAME` — custom domain (`vivekk.me`).
 
@@ -25,9 +25,9 @@ Then open `http://localhost:8080`.
 ## Interaction & accessibility
 
 - Multilingual entry greeting curtain (once per session, skipped under `prefers-reduced-motion`).
-- Segmented 24-tick gallery scrubber synchronized across drag, wheel, click, touch, and keyboard navigation without trapping vertical page scroll.
+- A numbered project index with real application previews on desktop and compact thumbnails on small screens. Tap a project or press Enter to see its details; with JavaScript off, each row links directly to its repository.
 - Masked typography reveals, static/reduced-motion fallbacks, and native `<dialog>` project details.
-- Low-contrast neutral grey flow-field canvas controlled via `BACKGROUND_INTENSITY`.
+- The scenery can be paused from the contact dock. Reduced-motion visitors see still images, and the closing video only loads when its scene comes into view.
 
 ## Project repositories
 

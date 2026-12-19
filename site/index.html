@@ -293,20 +293,18 @@ html.reveal-ready .reveal-block.is-shown {
 }
 
 .header-inner {
-  height: 76px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  min-height: var(--header-h);
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
 }
 
 .home-link {
-  justify-self: start;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   font-size: 0.875rem;
-  text-transform: uppercase;
   text-decoration: none;
   color: var(--text-primary);
   white-space: nowrap;
@@ -315,21 +313,17 @@ html.reveal-ready .reveal-block.is-shown {
 }
 
 .header-nav {
-  justify-self: end;
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: clamp(14px, 3vw, 34px);
 }
 
 .header-nav a {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  min-height: 44px;
+  font-size: 0.875rem;
   color: var(--text-primary);
   text-decoration: none;
   text-shadow: 0 1px 12px rgba(11, 17, 17, 0.72);
@@ -980,35 +974,27 @@ html.no-js .exhibition-slide {
    EDITORIAL SECTIONS: ACHIEVEMENTS, ABOUT, CONTACT
 ============================================================ */
 .section-band {
-  padding-block: clamp(44px, 6vw, 76px);
+  padding-block: clamp(48px, 7vw, 96px);
 }
 
-.section-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: clamp(24px, 3vw, 36px);
+.section-band--ledger,
+.about-grid,
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
 }
 
 .section-heading {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.15rem + 0.35vw, 1.5rem);
-  font-weight: 400;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font: 400 clamp(1.875rem, 1.5rem + 1.2vw, 2.75rem)/1.08 var(--font-display);
+  letter-spacing: -.015em;
   color: var(--text-primary);
+  text-wrap: balance;
 }
 
-.section-note {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* Hackathons & Achievements List */
+/* Hackathon results: one date, event and credited result per entry. */
 .ledger {
   margin: 0;
   padding: 0;
@@ -1017,144 +1003,130 @@ html.no-js .exhibition-slide {
 
 .ledger-row {
   display: grid;
-  grid-template-columns: minmax(140px, 0.9fr) minmax(0, 1.4fr) minmax(0, 1.1fr);
-  gap: 12px 32px;
-  padding-block: 22px;
-  align-items: start;
+  grid-template-columns: minmax(4.5rem, .22fr) minmax(0, 1fr);
+  gap: 8px 24px;
+  align-items: baseline;
 }
 
-.ledger-org {
-  font-size: 0.75rem;
-  line-height: 1.5;
+.ledger-row + .ledger-row {
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+.ledger-period,
+.education-period {
   color: var(--text-muted);
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.ledger-org strong {
-  display: block;
-  font-weight: 500;
-  color: var(--text-secondary);
-  margin-bottom: 2px;
-}
-
-.ledger-event {
-  min-width: 0;
-}
-
-.ledger-title {
+.ledger-title,
+.education-school {
   margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 500;
   color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 500;
   line-height: 1.4;
 }
 
-.ledger-result {
+.ledger-result,
+.education-degree {
   margin: 4px 0 0;
-  font-size: 0.875rem;
   color: var(--text-secondary);
+  font-size: .9375rem;
 }
 
 .ledger-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: .875rem;
+  line-height: 1.55;
 }
 
 .ledger-meta span {
-  color: var(--text-muted);
-  font-size: 0.75rem;
+  display: block;
 }
 
-/* About Section */
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
-  gap: 28px 56px;
-  align-items: start;
-}
-
+/* About and education */
 .education-block {
-  margin-top: 20px;
-  padding-top: 16px;
+  margin-top: clamp(16px, 2.5vw, 32px);
 }
 
 .education-label {
-  font-size: 0.75rem;
+  margin: 0 0 8px;
   color: var(--text-muted);
-  margin: 0 0 6px;
-}
-
-.education-school {
-  margin: 0;
-  font-size: 0.9375rem;
+  font-size: .8125rem;
   font-weight: 500;
-  color: var(--text-primary);
-}
-
-.education-degree {
-  margin: 3px 0 0;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
 }
 
 .education-period {
   margin: 4px 0 0;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
 }
 
-.about-body {
+.about-body,
+.contact-copy {
   margin: 0;
-  font-size: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  max-width: 54ch;
+  color: var(--text-secondary);
+  font-size: clamp(.9375rem, .9rem + .2vw, 1.0625rem);
   line-height: 1.65;
-  color: var(--text-primary);
-  max-width: 64ch;
   text-wrap: pretty;
 }
 
 .focus-list {
-  margin: 28px 0 0;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
+  display: grid;
+  gap: 12px;
 }
 
 .focus-item {
   display: grid;
-  grid-template-columns: minmax(150px, 0.42fr) minmax(0, 1fr);
-  gap: 8px 24px;
-  padding-block: 14px;
+  grid-template-columns: minmax(8.5rem, .42fr) minmax(0, 1fr);
+  gap: 4px 20px;
 }
 
 .focus-term {
-  font-size: 0.75rem;
+  color: var(--text-primary);
+  font-size: .875rem;
   font-weight: 500;
-  color: var(--text-muted);
 }
 
 .focus-desc {
-  font-size: 0.875rem;
   color: var(--text-secondary);
+  font-size: .875rem;
 }
 
-/* Contact & Bottom-Center Transparent Taskbar */
-.contact-grid {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px 48px;
-  flex-wrap: wrap;
+/* Contact */
+.contact-heading-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
+}
+
+.contact-heading-link svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.contact-heading-link:hover {
+  text-decoration-color: var(--accent);
 }
 
 .contact-copy {
-  margin: 10px 0 0;
-  font-size: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  margin: 0;
+  font-size: 1rem;
   color: var(--text-secondary);
   max-width: 44ch;
 }
 
+/* Bottom-center communication and motion controls */
 .contact-taskbar {
   position: fixed;
   left: 50%;
@@ -1192,8 +1164,8 @@ html.no-js .exhibition-slide {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -1210,12 +1182,32 @@ html.no-js .exhibition-slide {
   display: block;
 }
 
+#motion-toggle .icon-play,
+#motion-toggle[aria-pressed="true"] .icon-pause {
+  display: none;
+}
+
+#motion-toggle[aria-pressed="true"] .icon-play {
+  display: block;
+}
+
+#motion-toggle[aria-disabled="true"] {
+  color: var(--text-muted);
+  cursor: default;
+}
+
 .taskbar-item .icon-check {
   display: none;
 }
 
 .taskbar-item.is-copied {
   color: var(--accent);
+}
+
+#motion-toggle[data-tooltip]::after {
+  left: auto;
+  right: 0;
+  transform: none;
 }
 
 .taskbar-item.is-copied .icon-copy {
@@ -1598,9 +1590,11 @@ html.no-js .exhibition-slide {
 .footer-base {
   display: flex;
   align-items: center;
-  gap: 12px 24px;
+  gap: 8px 16px;
+  margin-top: 12px;
   flex-wrap: wrap;
-  font-size: 0.75rem;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
 
@@ -1728,7 +1722,7 @@ html.no-js .exhibition-slide {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 14px;
   border: 1px solid var(--border-strong);
   border-radius: 2px;
@@ -1790,7 +1784,7 @@ html.no-js .exhibition-slide {
 }
 
 .dialog-tab {
-  min-height: 36px;
+  min-height: 44px;
   padding: 6px 12px;
   border: 1px solid var(--border-subtle);
   border-radius: 2px;
@@ -1863,14 +1857,11 @@ html.no-js .exhibition-slide {
    RESPONSIVE BREAKPOINTS (360px -> 1920px+)
 ============================================================ */
 @media (max-width: 820px) {
-  .ledger-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
+  .section-band--ledger,
   .about-grid,
   .contact-grid,
   .dialog-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1878,11 +1869,6 @@ html.no-js .exhibition-slide {
   :root {
     --slide-w: calc(100vw - 44px);
     --slide-gap: 14px;
-  }
-
-  .header-inner {
-    grid-template-columns: auto auto;
-    justify-content: space-between;
   }
 
   .scrubber-host {
@@ -1968,8 +1954,7 @@ html.no-js .exhibition-slide {
 
 
   .focus-item {
-    grid-template-columns: 1fr;
-    gap: 4px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .contact-stage-preview {
@@ -1989,12 +1974,6 @@ html.no-js .exhibition-slide {
   .channel-side {
     grid-column: 2;
     justify-self: start;
-  }
-}
-
-@media (max-width: 420px) {
-  .header-nav {
-    gap: 16px;
   }
 }
 
@@ -2071,55 +2050,139 @@ html.no-js .exhibition-slide {
 
 /* Homepage introduction */
 .home-intro {
-  padding-block: clamp(64px, 9vw, 140px) clamp(48px, 7vw, 100px);
+  padding-block: clamp(44px, 7.2vw, 108px) clamp(46px, 7vw, 100px);
 }
 .home-intro-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, .8fr);
   align-items: end;
-  gap: clamp(28px, 5vw, 80px);
+  gap: clamp(24px, 5.5vw, 76px);
 }
 .home-intro-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 8vw, 8rem);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -.02em;
+  font: 400 clamp(3.25rem, 8.1vw, 7.25rem)/.96 var(--font-display);
+  letter-spacing: -.03em;
+  text-wrap: balance;
 }
-.home-intro-title span { display: block; }
-.home-intro-copy { max-width: 46ch; font-size: clamp(1rem, 1.4vw, 1.25rem); }
-.home-intro-copy p { margin: 0 0 18px; color: var(--text-secondary); }
+.home-intro-greeting {
+  display: block;
+  margin-bottom: clamp(10px, 1.8vw, 22px);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1;
+  letter-spacing: -.01em;
+  color: var(--text-secondary);
+}
+.home-intro-copy {
+  max-width: 48ch;
+  font-size: clamp(1rem, 1.24vw, 1.125rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.home-intro-copy p { margin: 0 0 12px; color: var(--text-secondary); }
+.home-intro-copy p:last-of-type { margin-bottom: 4px; }
 .home-intro-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   text-decoration-color: var(--accent);
+  text-underline-offset: .32em;
 }
 .home-intro-link:hover { color: var(--accent); }
-@media (max-width: 700px) {
-  .home-intro-grid { grid-template-columns: 1fr; }
+
+@media (max-width: 760px) {
+  .home-intro-grid { grid-template-columns: 1fr; align-items: start; }
+  .home-intro-title { font-size: clamp(3rem, 11.5vw, 5.75rem); }
 }
 
-/* Vertical project list */
+/* Vertical project index: genuine work on the left, quiet navigation on the right. */
 .scrubber-host { display: none; }
 .exhibition[hidden] { display: none; }
-.project-list { padding-block: clamp(56px, 8vw, 110px) clamp(80px, 10vw, 150px); }
-.project-list-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .8fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
-.project-preview { position: sticky; top: calc(var(--header-h) + 24px); margin: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 220ms ease, visibility 0s linear 220ms; }
-.project-preview.is-visible { opacity: 1; visibility: visible; transition: opacity 220ms ease, visibility 0s; }
-.project-list-image { overflow: hidden; border: 1px solid transparent; background: transparent; box-shadow: none; aspect-ratio: 16/10; transition: background-color 220ms ease, border-color 220ms ease; }
-.project-preview.is-visible .project-list-image { border-color: var(--border-subtle); background: var(--surface-1); }
-.project-list-image img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-.project-preview-caption { margin: 15px 0 0; color: var(--text-secondary); font-size: .875rem; }
-.project-list-buttons { display: flex; flex-direction: column; }
-.project-list-card { display: grid; grid-template-columns: 2.5rem 1fr; gap: 12px; padding: clamp(20px, 2.7vw, 38px) 4px; color: inherit; text-decoration: none; transition: border-color 180ms ease, color 180ms ease; }
-.project-list-card.is-previewed { color: var(--accent); }
-.project-list-index { color: var(--text-muted); font-size: .875rem; padding-top: .3em; }
+.project-list { padding-block: 0 clamp(52px, 7vw, 108px); }
+.project-list-heading {
+  margin: 0 0 clamp(14px, 2.2vw, 26px);
+  font: 400 clamp(1.875rem, 3vw, 2.625rem)/1.05 var(--font-display);
+}
+.project-list-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.44fr) minmax(0, .95fr);
+  gap: clamp(24px, 5.5vw, 76px);
+  align-items: start;
+}
+.project-preview {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  margin: 0;
+}
+.project-list-image {
+  overflow: hidden;
+  background: var(--surface-1);
+  aspect-ratio: 16/10;
+}
+.project-list-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+.project-preview-caption {
+  min-height: 1.55em;
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  font-size: .875rem;
+}
+.project-list-buttons { display: flex; flex-direction: column; border-top: 1px solid var(--border-subtle); }
+.project-list-card {
+  display: grid;
+  grid-template-columns: 2.05rem minmax(0, 1fr) 1rem;
+  align-items: baseline;
+  gap: clamp(8px, 1.1vw, 16px);
+  min-height: 44px;
+  padding: clamp(13px, 1.8vw, 24px) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  color: inherit;
+  text-decoration: none;
+  transition: color 180ms var(--ease-out);
+}
+.project-list-card:is(.is-previewed, :focus-visible) { color: var(--accent); }
+.project-list-index { color: var(--text-muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
 .project-list-card.is-previewed .project-list-index { color: var(--accent); }
-.project-list-title { display: block; font: 400 clamp(2.25rem, 4vw, 4rem)/1.1 var(--font-display); text-transform: uppercase; }
-.project-list-category { display: block; margin-top: 9px; color: var(--text-secondary); font-size: .9375rem; }
-@media (max-width: 700px) { .project-list-grid { grid-template-columns: 1fr; } .project-preview { position: static; } .project-list-card { padding-block: 20px; } }
+.project-list-title {
+  display: block;
+  font: 400 clamp(2rem, 3.1vw, 3.125rem)/1.04 var(--font-display);
+}
+.project-list-category { display: block; margin-top: 5px; color: var(--text-secondary); font-size: .9375rem; }
+.project-list-thumb { display: none; }
+.project-list-arrow { align-self: center; justify-self: end; transition: transform 180ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .project-list-card:hover { color: var(--accent); }
+  .project-list-card:hover .project-list-arrow { transform: translateX(2px); }
+}
+@media (max-width: 760px) {
+  .project-list-grid { grid-template-columns: 1fr; gap: 0; }
+  .project-preview { display: none; }
+  .project-list-card {
+    grid-template-columns: 1.45rem minmax(0, 1fr) clamp(52px, 16vw, 92px) 1rem;
+    align-items: center;
+    gap: clamp(7px, 2.3vw, 16px);
+    padding-block: 14px;
+  }
+  .project-list-index { align-self: start; margin-top: .45em; }
+  .project-list-category { font-size: .875rem; }
+  .project-list-thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    background: var(--surface-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-list-card, .project-list-arrow { transition: none; }
+  .project-list-card:hover .project-list-arrow { transform: none; }
+}
 
 /* Cinematic closing */
 #contact { padding-bottom: 0; }
@@ -2168,7 +2231,9 @@ html.no-js .exhibition-slide {
 /* The cropped cloud layer sits behind the whole page. */
 .cloud-background { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .cloud-background video, .cloud-background img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .3; mix-blend-mode: screen; }
-.cloud-background img { display: none; }
+.cloud-background video, .closing-scene video { visibility: hidden; }
+.cloud-background.is-playing video, .closing-scene.is-playing video { visibility: visible; }
+.cloud-background.is-playing img { visibility: hidden; }
 .cloud-background::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,17,17,.45), rgba(11,17,17,.62)); }
 /* Blur only the scenery: foreground text and links stay above these layers. */
 .background-blur {
@@ -2226,7 +2291,7 @@ html.no-js .exhibition-slide {
 <body>
 <div class="cloud-background" aria-hidden="true">
   <img src="assets/cloud-poster.jpg" alt="" width="850" height="600">
-  <video id="cloud-video" autoplay muted loop playsinline preload="metadata" poster="assets/cloud-poster.jpg"><source src="assets/cloud-background.mp4" type="video/mp4"></video>
+  <video id="cloud-video" muted loop playsinline preload="none" data-src="assets/cloud-background.mp4"></video>
   <div class="background-blur"><span></span><span></span><span></span></div>
 </div>
 <a class="skip-link" href="#work">Skip to projects</a>
@@ -2272,7 +2337,8 @@ html.no-js .exhibition-slide {
       </div>
 
       <nav class="header-nav" aria-label="Primary">
-        <a href="#introduction">About</a>
+        <a href="#work">Projects</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -2281,7 +2347,10 @@ html.no-js .exhibition-slide {
   <main>
     <section class="home-intro wrap" id="introduction" aria-labelledby="introduction-heading">
       <div class="home-intro-grid">
-        <h1 class="home-intro-title" id="introduction-heading"><span>Hi, I’m</span>Vivek Shukla.</h1>
+        <h1 class="home-intro-title" id="introduction-heading">
+          <span class="home-intro-greeting">Hi, I’m</span>
+          Vivek Shukla.
+        </h1>
         <div class="home-intro-copy">
           <p>I’m a BCA student at DDU Gorakhpur University, studying Machine Learning and Data Science.</p>
           <p>I learn by building practical projects and figuring out how things work. Right now, I’m exploring Linux, networking, security, and web development.</p>
@@ -2290,17 +2359,42 @@ html.no-js .exhibition-slide {
       </div>
     </section>
 
-    <!-- Aristide Benoist Full-Viewport Horizontal Project Exhibition -->
+    <!-- Visible project index; the legacy horizontal exhibition is not shown. -->
     <section class="project-list wrap" id="work" aria-labelledby="project-list-heading">
-      <h2 class="visually-hidden" id="project-list-heading">Projects</h2>
+      <h2 class="project-list-heading" id="project-list-heading">Projects</h2>
       <div class="project-list-grid">
-        <figure class="project-preview"><div class="project-list-image"><img id="project-preview-image" alt="" width="1440" height="900" decoding="async"></div><figcaption class="project-preview-caption" id="project-preview-caption" aria-live="polite"></figcaption></figure>
-        <div class="project-list-buttons" aria-label="Choose a project">
-          <a class="project-list-card" data-vertical-project="0" href="https://github.com/vshukla0x/fit-forge-" aria-label="Explore First Set project"><span class="project-list-index">01</span><span><span class="project-list-title">First Set</span><span class="project-list-category">Fitness &amp; routine organizer</span></span></a>
-          <a class="project-list-card" data-vertical-project="1" href="https://github.com/ThunderKhan/oasis" aria-label="Explore O.A.S.I.S. project"><span class="project-list-index">02</span><span><span class="project-list-title">O.A.S.I.S.</span><span class="project-list-category">Oncology assessment &amp; screening support</span></span></a>
-          <a class="project-list-card" data-vertical-project="2" href="https://github.com/vshukla0x/better-tech-" aria-label="Explore Better Tech project"><span class="project-list-index">03</span><span><span class="project-list-title">Better Tech</span><span class="project-list-category">Operating system recommendation guide</span></span></a>
-          <a class="project-list-card" data-vertical-project="3" href="https://github.com/ThunderKhan/iet-grid" aria-label="Explore IET Grid project"><span class="project-list-index">04</span><span><span class="project-list-title">IET Grid</span><span class="project-list-category">Campus scheduling &amp; classroom management</span></span></a>
-        </div>
+        <figure class="project-preview">
+          <div class="project-list-image">
+            <img id="project-preview-image" src="assets/first-set-showcase.webp" alt="First Set app screens showing the daily dashboard, workout logger, and nutrition macro targets" width="1440" height="900" decoding="async">
+          </div>
+          <figcaption class="project-preview-caption" id="project-preview-caption" aria-live="polite">First Set · App screens</figcaption>
+        </figure>
+        <nav class="project-list-buttons" aria-label="Choose a project">
+          <a class="project-list-card" data-vertical-project="0" href="https://github.com/vshukla0x/fit-forge-" aria-label="Explore First Set project">
+            <span class="project-list-index" aria-hidden="true">01</span>
+            <span><span class="project-list-title">First Set</span><span class="project-list-category">Fitness &amp; routine organizer</span></span>
+            <img class="project-list-thumb" src="assets/first-set-showcase.webp" alt="" width="1440" height="900" decoding="async" loading="lazy">
+            <svg class="project-list-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="project-list-card" data-vertical-project="1" href="https://github.com/ThunderKhan/oasis" aria-label="Explore O.A.S.I.S. project">
+            <span class="project-list-index" aria-hidden="true">02</span>
+            <span><span class="project-list-title">O.A.S.I.S.</span><span class="project-list-category">Oncology assessment &amp; screening support</span></span>
+            <img class="project-list-thumb" src="assets/oasis-home.webp" alt="" width="1440" height="900" decoding="async" loading="lazy">
+            <svg class="project-list-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="project-list-card" data-vertical-project="2" href="https://github.com/vshukla0x/better-tech-" aria-label="Explore Better Tech project">
+            <span class="project-list-index" aria-hidden="true">03</span>
+            <span><span class="project-list-title">Better Tech</span><span class="project-list-category">Operating system recommendation guide</span></span>
+            <img class="project-list-thumb" src="assets/better-tech-home-960.webp" alt="" width="1440" height="900" decoding="async" loading="lazy">
+            <svg class="project-list-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="project-list-card" data-vertical-project="3" href="https://github.com/ThunderKhan/iet-grid" aria-label="Explore IET Grid project">
+            <span class="project-list-index" aria-hidden="true">04</span>
+            <span><span class="project-list-title">IET Grid</span><span class="project-list-category">Campus scheduling &amp; classroom management</span></span>
+            <img class="project-list-thumb" src="assets/iet-grid.webp" alt="" width="1440" height="900" decoding="async" loading="lazy">
+            <svg class="project-list-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </nav>
       </div>
     </section>
     <section class="exhibition" hidden aria-label="Project exhibition">
@@ -2476,43 +2570,30 @@ html.no-js .exhibition-slide {
     </section>
 
     <!-- Hackathons & Achievements -->
-    <section class="wrap section-band" id="achievements" aria-labelledby="achievements-heading">
-      <div class="section-header">
-        <h2 class="section-heading" id="achievements-heading">
-          <span class="mask-line"><span class="mask-inner" data-scroll-reveal>Hackathons &amp; achievements</span></span>
-        </h2>
-        <span class="section-note">2026–27</span>
-      </div>
+    <section class="wrap section-band section-band--ledger" id="achievements" aria-labelledby="achievements-heading">
+      <h2 class="section-heading" id="achievements-heading">
+        <span class="mask-line"><span class="mask-inner" data-scroll-reveal>Hackathons &amp; achievements</span></span>
+      </h2>
 
       <ul class="ledger">
         <li class="ledger-row reveal-block" style="--delay:0ms">
-          <div class="ledger-org">
-            <strong>Google Developer Groups On Campus</strong>
-            Deen Dayal Upadhyaya Gorakhpur University
-          </div>
+          <span class="ledger-period">2026–27</span>
           <div class="ledger-event">
-            <h3 class="ledger-title">Build with AI: DevOps — Season 1 (2026–27)</h3>
-            <p class="ledger-result">Second Runner-up — 3rd Place</p>
-          </div>
-          <div class="ledger-meta">
-            <div><span>Team:</span> std::zero</div>
-            <div><span>Project:</span> IET Grid</div>
-            <div><span>Role:</span> Team member</div>
+            <h3 class="ledger-title">Build with AI: DevOps, Season 1</h3>
+            <p class="ledger-result">3rd place (second runner-up)</p>
+            <p class="ledger-meta">
+              <span>Team member, std::zero · IET Grid</span>
+              <span>Google Developer Groups On Campus, Deen Dayal Upadhyaya Gorakhpur University</span>
+            </p>
           </div>
         </li>
 
         <li class="ledger-row reveal-block" style="--delay:70ms">
-          <div class="ledger-org">
-            <strong>Smart India Hackathon 2026</strong>
-            2026
-          </div>
+          <time class="ledger-period" datetime="2026">2026</time>
           <div class="ledger-event">
-            <h3 class="ledger-title">Smart India Hackathon 2026</h3>
+            <h3 class="ledger-title">Smart India Hackathon</h3>
             <p class="ledger-result">Qualified</p>
-          </div>
-          <div class="ledger-meta">
-            <div><span>Project:</span> O.A.S.I.S.</div>
-            <div>Collaborative team project</div>
+            <p class="ledger-meta">O.A.S.I.S. · Collaborative team project</p>
           </div>
         </li>
       </ul>
@@ -2526,17 +2607,15 @@ html.no-js .exhibition-slide {
             <span class="mask-line"><span class="mask-inner" data-scroll-reveal>About</span></span>
           </h2>
           <div class="education-block reveal-block" style="--delay:40ms">
-            <p class="education-label">Education</p>
+            <h3 class="education-label">Education</h3>
             <p class="education-school">Deen Dayal Upadhyaya Gorakhpur University</p>
             <p class="education-degree">BCA, Machine Learning and Data Science</p>
-            <p class="education-period">Sep 2025 – Sep 2028</p>
+            <p class="education-period"><time datetime="2025-09">Sep 2025</time> to <time datetime="2028-09">Sep 2028</time> (expected)</p>
           </div>
         </div>
 
         <div class="reveal-block" style="--delay:80ms">
-          <p class="about-body">
-            I'm a BCA student specializing in Machine Learning and Data Science at DDU Gorakhpur University. I enjoy solving problems and understanding how technology works by building practical projects. My interests currently include software development, Linux, cybersecurity and emerging technologies. I'm still exploring which field I want to specialize in.
-          </p>
+          <p class="about-body">For Better Tech, I used hardware limits and app compatibility to help people narrow down their operating system choices. I’m still deciding where to specialize across web development, Linux, networking and security.</p>
 
           <ul class="focus-list" id="skills" aria-label="Technical areas and tools">
             <li class="focus-item">
@@ -2560,21 +2639,22 @@ html.no-js .exhibition-slide {
   <!-- Contact & Minimal Footer -->
   <footer class="wrap section-band" id="contact">
     <div class="contact-grid">
-      <div class="reveal-block" style="--delay:0ms">
-        <h2 class="section-heading">Get in touch.</h2>
+      <h2 class="section-heading reveal-block" style="--delay:0ms">
+        <a class="contact-heading-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vivekshukla10700@gmail.com" target="_blank" rel="noopener noreferrer">Get in touch.<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 12.5l9-9m-7 0h7v7"/></svg><span class="visually-hidden"> (opens Gmail in a new tab)</span></a>
+      </h2>
+      <div class="reveal-block" style="--delay:60ms">
         <p class="contact-copy">Open to internships, junior opportunities and collaborative projects.</p>
-      </div>
-
-      <div class="footer-base reveal-block" style="--delay:60ms">
-        <span>2026</span>
-        <span>Gorakhpur, India</span>
+        <div class="footer-base">
+          <time datetime="2026">2026</time>
+          <span>Gorakhpur, India</span>
+        </div>
       </div>
     </div>
     <section class="closing" aria-label="Closing">
       <p class="closing-quote"><span class="closing-line"><span>There’s no paradise</span></span><span class="closing-line"><span>for you to escape to.</span></span></p>
       <div class="closing-scene" aria-hidden="true">
         <img src="assets/closing-poster.jpg" alt="" width="1280" height="720">
-        <video id="closing-video" autoplay muted loop playsinline preload="metadata" poster="assets/closing-poster.jpg"><source src="assets/closing-scene.mp4" type="video/mp4"></video>
+        <video id="closing-video" muted loop playsinline preload="none" data-src="assets/closing-scene.mp4"></video>
         <div class="background-blur"><span></span><span></span><span></span></div>
       </div>
     </section>
@@ -2582,7 +2662,7 @@ html.no-js .exhibition-slide {
   </footer>
 
   <!-- Bottom-Center Transparent Communication Taskbar -->
-  <nav class="contact-taskbar" id="contact-taskbar" aria-label="Communication handles">
+  <div class="contact-taskbar" id="contact-taskbar" role="group" aria-label="Contact and viewing controls">
     <a class="taskbar-item" href="https://mail.google.com/mail/?view=cm&fs=1&to=vivekshukla10700@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email vivekshukla10700@gmail.com" data-tooltip="Email">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="5" width="18" height="14" rx="2"></rect>
@@ -2609,7 +2689,11 @@ html.no-js .exhibition-slide {
         <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
       </svg>
     </a>
-  </nav>
+    <button type="button" class="taskbar-item" id="motion-toggle" aria-label="Pause background motion" aria-pressed="false" data-tooltip="Pause motion" hidden>
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"></path></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 11 7-11 7z"></path></svg>
+    </button>
+  </div>
 </div>
 
 <!-- Floating Animated Destination Preview (Top Contact Links Hover & Focus) -->
@@ -2926,7 +3010,7 @@ html.no-js .exhibition-slide {
   /* ============================================================
      3. SYNCHRONIZED EXHIBITION & ARISTIDE BENOIST SCRUBBER
   ============================================================ */
-  const exhibitionSection = document.getElementById('work');
+  const exhibitionSection = document.querySelector('section.exhibition');
   const minimizedGrid = document.getElementById('minimized-grid');
   const miniCards = Array.from(document.querySelectorAll('.mini-card'));
   const minimizeBtn = document.getElementById('minimize-exhibition');
@@ -3659,39 +3743,51 @@ html.no-js .exhibition-slide {
     });
   });
 
-  const projectPreview = document.querySelector('.project-preview');
   const projectPreviewImage = document.getElementById('project-preview-image');
   const projectPreviewCaption = document.getElementById('project-preview-caption');
   const projectChoices = document.querySelectorAll('[data-vertical-project]');
-  const touchPreview = matchMedia('(hover: none), (pointer: coarse)');
-  let selectedProject = null;
-  function clearProjectPreview() {
-    selectedProject = null;
-    projectPreview.classList.remove('is-visible');
-    projectPreviewCaption.textContent = '';
-    projectChoices.forEach(choice => choice.classList.remove('is-previewed'));
-  }
-  function showProjectPreview(link) {
-    const project = PROJECTS[Number(link.dataset.verticalProject)];
-    selectedProject = link;
-    projectPreviewImage.src = project.views[0].src;
-    projectPreview.classList.add('is-visible');
-    projectPreviewCaption.textContent = project.title + ' · ' + project.category;
+  const supportsDialog = typeof dialog.showModal === 'function';
+  let hoveredProject = null;
+  let focusedProject = null;
+  let previewedProject = null;
+
+  function syncProjectPreview() {
+    const link = hoveredProject || focusedProject;
+    if (previewedProject === link) return;
+    previewedProject = link;
+
+    const project = PROJECTS[link ? Number(link.dataset.verticalProject) : 0];
+    const view = project.views[0];
+    if (projectPreviewImage.getAttribute('src') !== view.src) projectPreviewImage.src = view.src;
+    projectPreviewImage.alt = view.alt;
+    projectPreviewCaption.textContent = project.title + ' · ' + view.label;
     projectChoices.forEach(choice => choice.classList.toggle('is-previewed', choice === link));
   }
+
   projectChoices.forEach(link => {
-    link.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch' && !touchPreview.matches) showProjectPreview(link); });
-    link.addEventListener('pointerleave', () => { if (!touchPreview.matches && !link.matches(':focus-visible')) clearProjectPreview(); });
-    link.addEventListener('focus', () => { if (!touchPreview.matches || link.matches(':focus-visible')) showProjectPreview(link); });
-    link.addEventListener('blur', () => { if (!touchPreview.matches && !link.matches(':hover')) clearProjectPreview(); });
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return;
+      hoveredProject = link;
+      syncProjectPreview();
+    });
+    link.addEventListener('pointerleave', () => {
+      if (hoveredProject !== link) return;
+      hoveredProject = null;
+      syncProjectPreview();
+    });
+    link.addEventListener('focus', () => {
+      if (!link.matches(':focus-visible')) return;
+      focusedProject = link;
+      syncProjectPreview();
+    });
+    link.addEventListener('blur', () => {
+      if (focusedProject !== link) return;
+      focusedProject = null;
+      syncProjectPreview();
+    });
+    if (supportsDialog) link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (touchPreview.matches) {
-        event.preventDefault();
-        if (selectedProject === link) clearProjectPreview(); else showProjectPreview(link);
-        return;
-      }
-      if (typeof dialog.showModal !== 'function') return;
+      if (!supportsDialog || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       openProjectDialog(Number(link.dataset.verticalProject), link);
     });
@@ -3960,24 +4056,55 @@ html.no-js .exhibition-slide {
 </script>
 <script>
 (() => {
-  const videos = [document.getElementById('cloud-video'), document.getElementById('closing-video')];
+  const cloudVideo = document.getElementById('cloud-video');
+  const closingVideo = document.getElementById('closing-video');
+  const motionToggle = document.getElementById('motion-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const closing = document.querySelector('.closing');
-  if (!reduced.matches && 'IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) { closing.classList.add('is-entering'); reveal.disconnect(); }
-    }, { threshold: 0.1 });
-    reveal.observe(closing);
+  let closingVisible = false;
+  let motionPaused = false;
+
+  function motionIsPaused() {
+    return motionPaused || reduced.matches;
   }
+
+  function setPlayback(video, shouldPlay) {
+    if (shouldPlay) {
+      if (!video.hasAttribute('src')) video.src = video.dataset.src;
+      if (video.paused) video.play().catch(() => {});
+    } else if (!video.paused) {
+      video.pause();
+    }
+  }
+
   function syncVideo() {
-    videos.forEach(video => {
-      if (document.hidden || reduced.matches) video.pause();
-      else video.play().catch(() => {});
-    });
+    const pageCanPlay = !document.hidden && !motionIsPaused();
+    setPlayback(cloudVideo, pageCanPlay);
+    setPlayback(closingVideo, pageCanPlay && closingVisible);
   }
-  document.addEventListener('visibilitychange', syncVideo);
-  reduced.addEventListener('change', syncVideo);
-  syncVideo();
+
+  [cloudVideo, closingVideo].forEach(video => {
+    video.addEventListener('playing', () => video.parentElement.classList.add('is-playing'));
+    video.addEventListener('pause', () => video.parentElement.classList.remove('is-playing'));
+  });
+
+  if ('IntersectionObserver' in window) {
+    const sceneObserver = new IntersectionObserver(([entry]) => {
+      closingVisible = entry.isIntersecting;
+      if (!reduced.matches && entry.intersectionRatio >= 0.1) closing.classList.add('is-entering');
+      syncVideo();
+    }, { threshold: [0, 0.1] });
+    sceneObserver.observe(closing);
+  }
+
+  function syncMotionPreference() {
+    motionToggle.setAttribute('aria-pressed', String(motionIsPaused()));
+    if (reduced.matches) motionToggle.setAttribute('aria-disabled', 'true');
+    else motionToggle.removeAttribute('aria-disabled');
+    motionToggle.dataset.tooltip = reduced.matches ? 'Motion reduced by device' : motionPaused ? 'Resume motion' : 'Pause motion';
+    if (motionIsPaused()) resetParallax();
+    syncVideo();
+  }
 
   // Animate scenery only, and stop scheduling frames once it settles.
   const pointerMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
@@ -4002,7 +4129,7 @@ html.no-js .exhibition-slide {
   }
   function animateParallax(time) {
     parallaxFrame = 0;
-    if (!pointerMotion.matches || document.hidden) { resetParallax(); return; }
+    if (!pointerMotion.matches || document.hidden || motionPaused) { resetParallax(); return; }
     const elapsed = previousTime ? Math.min(time - previousTime, 64) : 16;
     previousTime = time;
     const ease = 1 - Math.exp(-elapsed / 120);
@@ -4015,12 +4142,12 @@ html.no-js .exhibition-slide {
     else previousTime = 0;
   }
   function requestParallax() {
-    if (!parallaxFrame && pointerMotion.matches && !document.hidden) {
+    if (!parallaxFrame && pointerMotion.matches && !document.hidden && !motionPaused) {
       parallaxFrame = requestAnimationFrame(animateParallax);
     }
   }
   window.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || !pointerMotion.matches || document.hidden) return;
+    if (event.pointerType !== 'mouse' || !pointerMotion.matches || document.hidden || motionPaused) return;
     targetX = -Math.max(-1, Math.min(1, (event.clientX / Math.max(innerWidth, 1)) * 2 - 1));
     targetY = -Math.max(-1, Math.min(1, (event.clientY / Math.max(innerHeight, 1)) * 2 - 1));
     requestParallax();
@@ -4033,6 +4160,15 @@ html.no-js .exhibition-slide {
   window.addEventListener('resize', resetParallax, { passive: true });
   pointerMotion.addEventListener('change', resetParallax);
   document.addEventListener('visibilitychange', resetParallax);
+  document.addEventListener('visibilitychange', syncVideo);
+  reduced.addEventListener('change', syncMotionPreference);
+  motionToggle.addEventListener('click', () => {
+    if (reduced.matches) return;
+    motionPaused = !motionPaused;
+    syncMotionPreference();
+  });
+  motionToggle.hidden = false;
+  syncMotionPreference();
 })();
 </script>
 </body>
