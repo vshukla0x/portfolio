@@ -2112,6 +2112,21 @@ html.no-js .exhibition-slide {
   position: sticky;
   top: calc(var(--header-h) + 24px);
   margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 220ms var(--ease-out),
+              transform 280ms var(--ease-out),
+              visibility 0s linear 220ms;
+}
+.project-preview.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 220ms var(--ease-out),
+              transform 280ms var(--ease-out),
+              visibility 0s linear 0s;
 }
 .project-list-image {
   overflow: hidden;
@@ -2183,6 +2198,7 @@ html.no-js .exhibition-slide {
 
 @media (prefers-reduced-motion: reduce) {
   .project-list-card { transition: none; }
+  .project-preview { transform: none; }
 }
 
 /* Cinematic closing */
@@ -2364,7 +2380,7 @@ html.no-js .exhibition-slide {
     <section class="project-list wrap" id="work" aria-labelledby="project-list-heading">
       <h2 class="project-list-heading" id="project-list-heading">Projects</h2>
       <div class="project-list-grid">
-        <figure class="project-preview">
+        <figure class="project-preview" id="project-preview" aria-hidden="true">
           <div class="project-list-image">
             <img id="project-preview-image" src="assets/first-set-showcase.webp" alt="First Set app screens showing the daily dashboard, workout logger, and nutrition macro targets" width="1440" height="900" decoding="async">
           </div>
@@ -3739,6 +3755,7 @@ html.no-js .exhibition-slide {
     });
   });
 
+  const projectPreview = document.getElementById('project-preview');
   const projectPreviewImage = document.getElementById('project-preview-image');
   const projectPreviewCaption = document.getElementById('project-preview-caption');
   const projectChoices = document.querySelectorAll('[data-vertical-project]');
@@ -3752,12 +3769,25 @@ html.no-js .exhibition-slide {
     if (previewedProject === link) return;
     previewedProject = link;
 
-    const project = PROJECTS[link ? Number(link.dataset.verticalProject) : 0];
+    projectChoices.forEach(choice => choice.classList.toggle('is-previewed', choice === link));
+
+    if (!link) {
+      if (projectPreview) {
+        projectPreview.classList.remove('is-visible');
+        projectPreview.setAttribute('aria-hidden', 'true');
+      }
+      return;
+    }
+
+    const project = PROJECTS[Number(link.dataset.verticalProject)];
     const view = project.views[0];
     if (projectPreviewImage.getAttribute('src') !== view.src) projectPreviewImage.src = view.src;
     projectPreviewImage.alt = view.alt;
     projectPreviewCaption.textContent = project.title + ' · ' + view.label;
-    projectChoices.forEach(choice => choice.classList.toggle('is-previewed', choice === link));
+    if (projectPreview) {
+      projectPreview.classList.add('is-visible');
+      projectPreview.setAttribute('aria-hidden', 'false');
+    }
   }
 
   projectChoices.forEach(link => {
